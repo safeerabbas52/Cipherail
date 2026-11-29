@@ -55,6 +55,22 @@ export interface RoadmapEdge {
   label?: string;
 }
 
+export interface Project {
+  id: string;
+  title: string;
+  difficulty: Difficulty;
+  description: string;
+  tags: string[];
+  /** Full project brief as sanitized HTML. */
+  content: string;
+  /** Extra reference links attached to the project. */
+  resources: Resource[];
+  published: boolean;
+  order: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface RoadmapPhase {
   id: string;
   title: string;

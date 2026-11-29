@@ -92,6 +92,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    /* --------------------------- practice projects ------------------------- */
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     /* -------------------------- CTF challenges ----------------------------- */
     // The public challenge document never contains the flag. Flags live in a
     // separate admin-only collection and are verified by /api/flag using the

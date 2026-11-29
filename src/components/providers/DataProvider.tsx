@@ -22,6 +22,7 @@ import {
   subscribeNotes,
   subscribePhases,
   subscribeProgress,
+  subscribeProjects,
   subscribeReports,
   subscribeSolvedChallenges,
 } from "@/lib/firestore";
@@ -37,6 +38,7 @@ import type {
   Goal,
   NodeStatus,
   RoadmapEdge,
+  Project,
   RoadmapNode,
   RoadmapPhase,
   SiteSettings,
@@ -56,6 +58,7 @@ interface DataContextValue {
   edges: RoadmapEdge[];
   challenges: CtfChallenge[];
   cheatsheets: Cheatsheet[];
+  projects: Project[];
   briefings: Briefing[];
   reports: BrokenLinkReport[];
   announcements: Announcement[];
@@ -98,6 +101,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [edges, setEdges] = useState<RoadmapEdge[]>([]);
   const [challenges, setChallenges] = useState<CtfChallenge[]>([]);
   const [cheatsheets, setCheatsheets] = useState<Cheatsheet[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [briefings, setBriefings] = useState<Briefing[]>([]);
   const [reports, setReports] = useState<BrokenLinkReport[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -128,6 +132,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       subscribeEdges(setEdges),
       subscribeChallenges(setChallenges),
       subscribeCheatsheets(setCheatsheets),
+      subscribeProjects(setProjects),
       subscribeBriefings(setBriefings),
       subscribeAnnouncements(setAnnouncements),
     ];
@@ -228,7 +233,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<DataContextValue>(
     () => ({
-      phases, nodes, edges, challenges, cheatsheets, briefings, reports,
+      phases, nodes, edges, challenges, cheatsheets, projects, briefings, reports,
       announcements, aiConfig, settings, progress, notes, activity, solvedChallenges,
       roleFilter, setRoleFilter, goal, setGoal, onboardingOpen, setOnboardingOpen,
       selectedNodeId, openNode, closeNode, aiPanelOpen, setAiPanelOpen,
@@ -237,7 +242,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       nodeMap, progressMap, refreshAi: () => setAiRefresh((v) => v + 1),
     }),
     [
-      phases, nodes, edges, challenges, cheatsheets, briefings, reports, announcements,
+      phases, nodes, edges, challenges, cheatsheets, projects, briefings, reports, announcements,
       aiConfig, settings, progress, notes, activity, solvedChallenges, roleFilter,
       goal, setGoal, onboardingOpen, selectedNodeId, openNode, closeNode,
       aiPanelOpen, aiContextTopic, askAiAboutTopic, paletteOpen, authModalOpen,

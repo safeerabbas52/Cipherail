@@ -1,0 +1,338 @@
+[
+ {
+  "id": "basic-dns",
+  "title": "Basic DNS Setup",
+  "difficulty": "Beginner",
+  "description": "Purchase a custom domain and set up basic DNS records.",
+  "tags": [
+   "DevOps",
+   "DNS"
+  ],
+  "content": "<p>The goal of this project is to learn and practice the basics of DNS. You are required to purchase a custom domain name and setup the basic DNS records.</p><h2>Requirements</h2><p>You are required to have a custom domain name to complete this project. You can use the domain name you already own or purchase a new domain name from any provider such as Cloudflare, Namecheap, Godaddy etc. Once you have a domain name, you can proceed to the next step.</p><h3>Task #1 - Custom Domain for GitHub Pages</h3><p>If you have not completed the GitHub pages project, go ahead and complete that project first. Once you have a github pages site setup, set up your custom domain name to point to your github pages site.</p><h3>Task #2 - Custom Domain for DigitalOcean Droplet</h3><p>If you have not completed the Static Site Server project, go ahead and complete that project first so you have a basic static site to serve. Once you have a digital ocean droplet setup serving a static site, set up your DNS records to point to your droplet.</p><hr/><h3>Submission Guidelines</h3><p>Output for this project is the steps you took to setup the custom domain name for both GitHub Pages and a DigitalOcean Droplet. You can write a simple markdown file in tutorial format, add screenshots and any other relevant information to help you remember the steps.</p><hr/><p>Once you have completed the project, you should have a basic understanding of how to setup a custom domain name for both GitHub Pages and a DigitalOcean Droplet.</p>",
+  "resources": [],
+  "published": true,
+  "order": 0,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "dummy-systemd-service",
+  "title": "Dummy Systemd Service",
+  "difficulty": "Beginner",
+  "description": "Create a long-running systemd service that logs to a file.",
+  "tags": [
+   "Linux",
+   "DevOps",
+   "Systemd"
+  ],
+  "content": "<p>The goal of this project is to get familiar with <code>systemd</code>; creating and enabling a service, checking the status, keeping an eye on the logs, starting and stopping the service, etc.</p><h2>Requirements</h2><p>Create a script called <code>dummy.sh</code> that keeps running forever and writes a message to the log file every 10 seconds simulating an application running in the background. Here is an example script:</p><div><div><div><pre><code><span>#!/bin/bash</span>\n\n<span>while true; do</span>\n<span> echo &quot;Dummy service is running...&quot; &gt;&gt; /var/log/dummy-service.log</span>\n<span> sleep 10</span>\n<span>done</span>\n</code></pre></div></div></div><p>Create a systemd service <code>dummy.service</code> that should start the app automatically on boot and keep it running in the background. If the service fails for any reason, it should automatically restart.</p><p>You should be able to <code>start</code>, <code>stop</code>, <code>enable</code>, <code>disable</code>, check the <code>status</code> of the service, and check the logs i.e. following commands should be available for the service:</p><div><div><div><pre><code><span># Interacting with the service</span>\n<span>sudo systemctl start dummy</span>\n<span>sudo systemctl stop dummy</span>\n<span>sudo systemctl enable dummy</span>\n<span>sudo systemctl disable dummy</span>\n<span>sudo systemctl status dummy</span>\n\n<span># Check the logs</span>\n<span>sudo journalctl -u dummy -f</span>\n</code></pre></div></div></div><hr/><p>After completing this project, you will have a good understanding of systemd, creating custom services, managing existing services, debugging issues, and more.</p>",
+  "resources": [],
+  "published": true,
+  "order": 1,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "log-archive-tool",
+  "title": "Log Archive Tool",
+  "difficulty": "Beginner",
+  "description": "Build a tool to archive logs from the CLI with the date and time.",
+  "tags": [
+   "Linux",
+   "Bash",
+   "Shell Scripting"
+  ],
+  "content": "<p>In this project, you will build a tool to archive logs on a set schedule by compressing them and storing them in a new directory, this is especially useful for removing old logs and keeping the system clean while maintaining the logs in a compressed format for future reference. This project will help you practice your programming skills, including working with files and directories, and building a simple cli tool.</p><p>The most common location for logs on a unix based system is <code>/var/log</code>.</p><h2>Requirements</h2><p>The tool should run from the command line, accept the log directory as an argument, compress the logs, and store them in a new directory. The user should be able to:</p><ul><li><p>Provide the log directory as an argument when running the tool.</p><div><div><div><pre><code><span>log-archive &lt;log-directory&gt;</span>\n</code></pre></div></div></div></li><li><p>The tool should compress the logs in a tar.gz file and store them in a new directory.</p></li><li><p>The tool should log the date and time of the archive to a file.</p><div><div><div><pre><code><span>logs_archive_20240816_100648.tar.gz</span>\n</code></pre></div></div></div></li></ul><p>You can learn more about the <code>tar</code> command <a href=\"https://www.gnu.org/software/tar/manual/tar.html\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>.</p><hr/><p>If you are looking to build a more advanced version of this project, you can consider adding functionality to the tool like emailing the user updates on the archive, or sending the archive to a remote server or cloud storage.</p>",
+  "resources": [],
+  "published": true,
+  "order": 2,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "nginx-log-analyser",
+  "title": "Nginx Log Analyser",
+  "difficulty": "Beginner",
+  "description": "Write a simple tool to analyze logs from the command line.",
+  "tags": [
+   "Linux",
+   "Bash",
+   "Shell Scripting"
+  ],
+  "content": "<p>The goal of this project is to help you practice some basic shell scripting skills. You will write a simple tool to analyze logs from the command line.</p><h2>Requirements</h2><p>Download the sample nginx access log file from <a href=\"https://gist.githubusercontent.com/nilbuild/e66c3b9ea89a1a030d3b739eeeef22d0/raw/77fb3ac837a73c4f0206e78a236d885590b7ae35/nginx-access.log\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>. The log file contains the following fields:</p><ul><li><p>IP address</p></li><li><p>Date and time</p></li><li><p>Request method and path</p></li><li><p>Response status code</p></li><li><p>Response size</p></li><li><p>Referrer</p></li><li><p>User agent</p></li></ul><p>You are required to create a shell script that reads the log file and provides the following information:</p><ol><li><p>Top 5 IP addresses with the most requests</p></li><li><p>Top 5 most requested paths</p></li><li><p>Top 5 response status codes</p></li><li><p>Top 5 user agents</p></li></ol><p>Here is an example of what the output should look like:</p><div><div><div><pre><code><span>Top 5 IP addresses with the most requests:</span>\n<span>45.76.135.253 - 1000 requests</span>\n<span>142.93.143.8 - 600 requests</span>\n<span>178.128.94.113 - 50 requests</span>\n<span>43.224.43.187 - 30 requests</span>\n<span>178.128.94.113 - 20 requests</span>\n\n<span>Top 5 most requested paths:</span>\n<span>/api/v1/users - 1000 requests</span>\n<span>/api/v1/products - 600 requests</span>\n<span>/api/v1/orders - 50 requests</span>\n<span>/api/v1/payments - 30 requests</span>\n<span>/api/v1/reviews - 20 requests</span>\n\n<span>Top 5 response status codes:</span>\n<span>200 - 1000 requests</span>\n<span>404 - 600 requests</span>\n<span>500 - 50 requests</span>\n<span>401 - 30 requests</span>\n<span>304 - 20 requests</span>\n</code></pre></div></div></div><p>There are multiple ways to solve this challenge. Do some research on <code>awk</code>, <code>sort</code>, <code>uniq</code>, <code>head</code>, <code>grep</code>, and <code>sed</code> commands. Stretch goal is to come up with multiple solutions for the above problem. For example, instead of using <code>awk</code>, you can use <code>grep</code> and <code>sed</code> to filter and count the requests.</p>",
+  "resources": [],
+  "published": true,
+  "order": 3,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "js-password-rule-checker",
+  "title": "Password Rule Checker",
+  "difficulty": "Beginner",
+  "description": "Validate a password by reporting which rules failed.",
+  "tags": [
+   "JavaScript",
+   "Functions",
+   "Strings",
+   "Arrays"
+  ],
+  "content": "<h1>Password Rule Checker</h1><p>Build a small password validator. Each rule should live in its own function, and the final validator should report which rules failed.</p><p>Write these functions:</p><ul><li><p><code>hasMinimumLength(password)</code> should return <code>true</code> when the password has at least <code>8</code> characters.</p></li><li><p><code>hasNumber(password)</code> should return <code>true</code> when the password contains at least one number.</p></li><li><p><code>hasUppercaseLetter(password)</code> should return <code>true</code> when the password contains at least one uppercase letter.</p></li><li><p><code>getFailedRules(password)</code> should return an array of missing rule names.</p></li><li><p><code>validatePassword(password)</code> should return an object with <code>valid</code> and <code>failedRules</code>.</p></li></ul><p>Sample checks:</p><div><div><div><pre><code><span>console.log(validatePassword(&#x27;hello&#x27;));</span>\n<span>console.log(validatePassword(&#x27;Hello123&#x27;));</span>\n<span>console.log(validatePassword(&#x27;hello123&#x27;));</span>\n<span>console.log(validatePassword(&#x27;HELLOABC&#x27;));</span></code></pre></div></div></div><p>Expected output:</p><div><div><div><pre><code><span>{ valid: false, failedRules: [&quot;minimum length&quot;, &quot;number&quot;, &quot;uppercase letter&quot;] }</span>\n<span>{ valid: true, failedRules: [] }</span>\n<span>{ valid: false, failedRules: [&quot;uppercase letter&quot;] }</span>\n<span>{ valid: false, failedRules: [&quot;number&quot;] }</span></code></pre></div></div></div><p>Use <code>&quot;minimum length&quot;</code>, <code>&quot;number&quot;</code>, and <code>&quot;uppercase letter&quot;</code> as the failed rule names.</p><details><summary style=\"list-style:none\"><span>Solution</span></summary><div><p>Solution:</p><div><div><div><pre><code><span>function hasMinimumLength(password) {</span>\n<span> return password.length &gt;= 8;</span>\n<span>}</span>\n\n<span>function hasNumber(password) {</span>\n<span> for (const character of password) {</span>\n<span> if (character &gt;= &#x27;0&#x27; &amp;&amp; character &lt;= &#x27;9&#x27;) {</span>\n<span> return true;</span>\n<span> }</span>\n<span> }</span>\n\n<span> return false;</span>\n<span>}</span>\n\n<span>function hasUppercaseLetter(password) {</span>\n<span> for (const character of password) {</span>\n<span> if (character &gt;= &#x27;A&#x27; &amp;&amp; character &lt;= &#x27;Z&#x27;) {</span>\n<span> return true;</span>\n<span> }</span>\n<span> }</span>\n\n<span> return false;</span>\n<span>}</span>\n\n<span>function getFailedRules(password) {</span>\n<span> const failedRules = [];</span>\n\n<span> if (!hasMinimumLength(password)) {</span>\n<span> failedRules.push(&#x27;minimum length&#x27;);</span>\n<span> }</span>\n\n<span> if (!hasNumber(password)) {</span>\n<span> failedRules.push(&#x27;number&#x27;);</span>\n<span> }</span>\n\n<span> if (!hasUppercaseLetter(password)) {</span>\n<span> failedRules.push(&#x27;uppercase letter&#x27;);</span>\n<span> }</span>\n\n<span> return failedRules;</span>\n<span>}</span>\n\n<span>function validatePassword(password) {</span>\n<span> const failedRules = getFailedRules(password);</span>\n\n<span> return {</span>\n<span> valid: failedRules.length === 0,</span>\n<span> failedRules,</span>\n<span> };</span>\n<span>}</span>\n\n<span>console.log(validatePassword(&#x27;hello&#x27;));</span>\n<span>console.log(validatePassword(&#x27;Hello123&#x27;));</span>\n<span>console.log(validatePassword(&#x27;hello123&#x27;));</span>\n<span>console.log(validatePassword(&#x27;HELLOABC&#x27;));</span></code></pre></div></div></div></div></details>",
+  "resources": [],
+  "published": true,
+  "order": 4,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "server-stats",
+  "title": "Server Performance Stats",
+  "difficulty": "Beginner",
+  "description": "Write a script to analyse basic server performance stats.",
+  "tags": [
+   "Linux",
+   "Bash",
+   "Shell Scripting"
+  ],
+  "content": "<p>Goal of this project is to write a script to analyse server performance stats.</p><h2>Requirements</h2><p>You are required to write a script <code>server-stats.sh</code> that can analyse basic server performance stats. You should be able to run the script on any Linux server and it should give you the following stats:</p><ul><li><p>Total CPU usage</p></li><li><p>Total memory usage (Free vs Used including percentage)</p></li><li><p>Total disk usage (Free vs Used including percentage)</p></li><li><p>Top 5 processes by CPU usage</p></li><li><p>Top 5 processes by memory usage</p></li></ul><p>Stretch goal: Feel free to optionally add more stats such as os version, uptime, load average, logged in users, failed login attempts etc.</p><hr/><p>Once you have completed this project, you will have some basic knowledge on how to analyse server performance stats in order to debug and get a better understanding of the server&#x27;s performance.</p>",
+  "resources": [],
+  "published": true,
+  "order": 5,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "simple-monitoring-dashboard",
+  "title": "Simple Monitoring",
+  "difficulty": "Beginner",
+  "description": "Set up a basic monitoring dashboard using Netdata.",
+  "tags": [
+   "Monitoring",
+   "Netdata",
+   "Linux",
+   "DevOps"
+  ],
+  "content": "<p>The goal of this project is to learn the basics of monitoring. It is to help you understand how to monitor the health of a system and how to set up a basic monitoring dashboard.</p><h2>Requirements</h2><p>In this project, you will set up a basic monitoring dashboard using <a href=\"https://github.com/netdata/netdata\" target=\"_blank\" rel=\"noopener noreferrer\">Netdata</a>. Netdata is a powerful, real-time performance and health monitoring tool for systems and applications.</p><ul><li><p>Install Netdata on a Linux system.</p></li><li><p>Configure Netdata to monitor basic system metrics such as CPU, memory usage, and disk I/O.</p></li><li><p>Access the Netdata dashboard through a web browser.</p></li><li><p>Customize at least one aspect of the dashboard (e.g., add a new chart or modify an existing one).</p></li><li><p>Set up an alert for a specific metric (e.g., CPU usage above 80%).</p></li></ul><p>You can learn more about installing and configuring Netdata <a href=\"https://learn.netdata.cloud/docs/agent/packaging/installer\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>.</p><p>You can follow the above steps manually to get the understanding of the project. Once you have a working setup, create a few shell scripts to automate the setup and test the monitoring dashboard.</p><ul><li><p><code>setup.sh</code>: A shell script to install Netdata on a new system.</p></li><li><p><code>test_dashboard.sh</code>: Script to put some load on the system and test the monitoring dashboard.</p></li><li><p><code>cleanup.sh</code>: Script to clean up the system and remove the Netdata agent.</p></li></ul><p>The goal with this automation is to slowly get accustomed to DevOps practices and CI/CD pipelines.</p><hr/><p>Once you have finished this project, you will have a basic understanding of how to set up a monitoring dashboard and how to automate the setup and testing processes. We will revisit the topic of monitoring and look at more advanced tools and techniques in later projects.</p>",
+  "resources": [],
+  "published": true,
+  "order": 6,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "ssh-remote-server-setup",
+  "title": "SSH Remote Server Setup",
+  "difficulty": "Beginner",
+  "description": "Setup a basic remote linux server and configure it to allow SSH.",
+  "tags": [
+   "DevOps",
+   "Linux"
+  ],
+  "content": "<p>The goal of this project is to learn and practice the basics of Linux. You are required to setup a remote linux server and configure it to allow SSH connections.</p><h2>Requirements</h2><p>You are required to setup a remote linux server and configure it to allow SSH connections.</p><ul><li><p>Register and setup a remote linux server on any provider e.g. a simple droplet on <a href=\"https://m.do.co/c/b29aa8845df8\" target=\"_blank\" rel=\"noopener noreferrer\">DigitalOcean</a> which gives you $200 in free credits with the link. Alternatively, use AWS or any other provider.</p></li><li><p>Create <strong>two new SSH key pairs</strong> and add them to your server.</p></li><li><p>You should be able to connect to your server using both SSH keys.</p></li></ul><p>You should be able to use the following command to connect to your server using both SSH keys.</p><div><div><div><pre><code><span>ssh -i &lt;path-to-private-key&gt; user@server-ip</span>\n</code></pre></div></div></div><p>Also, look into setting up the configuration in <code>~/.ssh/config</code> to allow you to connect to your server using the following command.</p><div><div><div><pre><code><span>ssh &lt;alias&gt;</span>\n</code></pre></div></div></div><p>The only outcome of this project is that you should be able to SSH into your server using both SSH keys. Future projects will cover other aspects of server setup and configuration.</p><p>Stretch goal: install and configure <code>fail2ban</code> to prevent brute force attacks.</p><hr/><h2>Important Note for Solution Submission</h2><p><strong>Do not push your private key to any public repository.</strong> The solution to this project should just contain one <code>README.md</code> file with the steps you took to complete the project.</p><hr/><p>After completing this project, you will have a basic understanding of how to setup a remote linux server and configure it to allow SSH connections. Future projects will cover other aspects of server setup.</p>",
+  "resources": [],
+  "published": true,
+  "order": 7,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "automated-backups",
+  "title": "Automated DB Backups",
+  "difficulty": "Intermediate",
+  "description": "Setup a scheduled workflow to backup a Database every 12 hours",
+  "tags": [
+   "Bash",
+   "DevOps"
+  ],
+  "content": "<p>The goal of this project is to set up a scheduled workflow to back up a Database every 12 hours and upload the backup to <a href=\"https://developers.cloudflare.com/r2/\" target=\"_blank\" rel=\"noopener noreferrer\">Cloudflare R2,</a> which has a free tier for storage.</p><h2>Requirements</h2><p>The prerequisite for this project is to have a server set up and a database ready to back up. You can use one of the projects did in the other project. Alternatively:</p><ul><li><p>Set up a server on <a href=\"https://m.do.co/c/b29aa8845df8\" target=\"_blank\" rel=\"noopener noreferrer\">Digital Ocean</a> or any other provider</p></li><li><p>Run a MongoDB instance on the server</p></li><li><p>Seed some data into the database</p></li></ul><p>Once you have a server and a database ready, you can proceed to the next step.</p><h3>Scheduled Backups</h3><p>You can do this bit either by setting up a cron job on the server or setting up a <a href=\"https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule\" target=\"_blank\" rel=\"noopener noreferrer\">scheduled workflow in Github Actions</a> that runs every 12 hours and executes the backup from there. The database should be backed up into a tarball and uploaded to <a href=\"https://developers.cloudflare.com/r2/\" target=\"_blank\" rel=\"noopener noreferrer\">Clouodflare R2</a>.</p><p>Hint: You can use the <code>mongodump</code> to dump the database and then use <code>aws cli</code> to upload the file to R2.</p><h3>Stretch Goal</h3><p>Write a script to download the latest backup from R2 and restore the database.</p><hr/><p>Database backups are essential to ensure that you can restore your data in case of a disaster. This project will give you hands-on experience on how to set up a scheduled workflow to back up a database and how to restore it from a backup.</p>",
+  "resources": [],
+  "published": true,
+  "order": 8,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "bastion-host",
+  "title": "Bastion Host",
+  "difficulty": "Intermediate",
+  "description": "Setup a bastion host for managing access to private infrastructure.",
+  "tags": [
+   "DevOps",
+   "Security",
+   "Linux"
+  ],
+  "content": "<p>The goal of this project is to learn and practice how to set up a <strong>bastion host</strong>\u2014a secure entry point that enables authorized users to access private infrastructure or internal systems without exposing them to the public internet.</p><p>A <strong>bastion host</strong> is a server specifically designed to act as a secure gateway between external users and a private network. It reduces the attack surface of your infrastructure by being the only publicly accessible server, ensuring that all external connections go through a single, well-secured entry point. Typically, bastion hosts are configured to allow secure SSH or RDP access and are heavily monitored.</p><hr/><h2>Requirements</h2><p>You will set up a bastion host in a cloud environment and configure it to securely allow access to a private server.</p><ul><li><p>Choose a cloud provider (e.g., AWS, DigitalOcean, GCP, Azure) and create <strong>two servers</strong>:</p><ul><li><p><strong>Bastion Host</strong> (publicly accessible).</p></li><li><p><strong>Private Server</strong> (accessible only from the bastion host IP address and not publicly).</p></li></ul></li><li><p>Configure both the servers to allow SSH connection and configure SSH in a way that you can SSH into the private server by jumping through the bastion host</p><div><div><div><pre><code><span>Host bastion</span>\n<span> HostName &lt;bastion-ip&gt;</span>\n<span> User &lt;bastion-user&gt;</span>\n<span> IdentityFile &lt;path-to-bastion-private-key&gt;</span>\n\n<span>Host private-server</span>\n<span> HostName &lt;private-server-ip&gt;</span>\n<span> User &lt;private-server-user&gt;</span>\n<span> ProxyJump bastion</span>\n<span> IdentityFile &lt;path-to-private-server-private-key&gt;</span>\n</code></pre></div></div></div></li><li><p>Connect to the bastion host using:</p><div><div><div><pre><code><span>ssh bastion</span>\n</code></pre></div></div></div></li><li><p>From the bastion host, connect to the private server:</p><div><div><div><pre><code><span>ssh private-server</span>\n</code></pre></div></div></div></li><li><p>Alternatively, connect directly using your local machine:</p><div><div><div><pre><code><span>ssh private-server</span>\n</code></pre></div></div></div></li><li><p>Optionally set up basic monitoring for SSH access attempts using tools like <code>fail2ban</code> for example.</p></li></ul><h2>Stretch Goals</h2><ul><li><p><strong>Harden Security</strong>: Configure multi-factor authentication (MFA) for the bastion host. Use <code>iptables</code> or similar tools for more granular traffic filtering.</p></li><li><p><strong>Automate Setup</strong>: Use Terraform or Ansible to automate the deployment and configuration of your bastion host and private server.</p></li></ul><hr/><h2>Important Note for Solution Submission</h2><p><strong>Do not share sensitive information (e.g., private keys, IP addresses) in public repositories.</strong> Your submission should contain a <code>README.md</code> file describing the steps and configurations you used to complete the project.</p><hr/><p>After completing this project, you will have a strong understanding of how to set up a bastion host and securely manage access to private infrastructure. This foundational knowledge will prepare you for more advanced projects in network and infrastructure security.</p>",
+  "resources": [],
+  "published": true,
+  "order": 9,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "broadcast-server",
+  "title": "Broadcast Server",
+  "difficulty": "Intermediate",
+  "description": "Build a server that can broadcast messages to connected clients.",
+  "tags": [
+   "Networking",
+   "WebSockets",
+   "HTTP"
+  ],
+  "content": "<p>You are required to create a simple broadcast server that will allow clients to connect to it, send messages that will be broadcasted to all connected clients.</p><h2>Goal</h2><p>The goal of this project is to help you understand how to work with websockets and implement real-time communication between clients and servers. This will help you understand how the real-time features of applications like chat applications, live scoreboards, etc., work.</p><h2>Requirements</h2><p>You are required to build a CLI based application that can be used to either start the server or connect to the server as a client. Here are the sample commands that you can use:</p><ul><li><p><code>broadcast-server start</code> - This command will start the server.</p></li><li><p><code>broadcast-server connect</code> - This command will connect the client to the server.</p></li></ul><p>When the server is started using the <code>broadcast-server start</code> command, it should listen for client connections on a specified port (you can configure that using command options or hardcode for simplicity). When a client connects and sends a message, the server should broadcast this message to all connected clients.</p><p>The server should be able to handle multiple clients connecting and disconnecting gracefully.</p><h2>Implementation</h2><p>You can use any programming language to implement this project. Here are some of the steps that you can follow to implement this project:</p><ol><li><p>Create a server that listens for incoming connections.</p></li><li><p>When a client connects, store the connection in a list of connected clients.</p></li><li><p>When a client sends a message, broadcast this message to all connected clients.</p></li><li><p>Handle client disconnections and remove the client from the list of connected clients.</p></li><li><p>Implement a client that can connect to the server and send messages.</p></li><li><p>Test the server by connecting multiple clients and sending messages.</p></li><li><p>Implement error handling and graceful shutdown of the server.</p></li></ol><hr/><p>This project will help you understand how to work with websockets and implement real-time communication between clients and servers. You can extend this project by adding features like authentication, message history, etc.</p>",
+  "resources": [],
+  "published": true,
+  "order": 10,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "configuration-management",
+  "title": "Configuration Management",
+  "difficulty": "Intermediate",
+  "description": "Write an Ansible playbook to configure a Linux server.",
+  "tags": [
+   "Ansible",
+   "Linux",
+   "DevOps"
+  ],
+  "content": "<p>The goal of this project is to introduce you to the basics of configuration management using Ansible. You will write an Ansible playbook to configure a Linux server.</p><h2>Requirements</h2><p>If you have been doing the previous projects, you should already have a Linux server running. If not, setup a Linux server on <a href=\"https://m.do.co/c/b29aa8845df8\" target=\"_blank\" rel=\"noopener noreferrer\">DigitalOcean</a>, AWS or another cloud provider.</p><p>You are required to write an Ansible playbook called <code>setup.yml</code> and create the following roles:</p><ul><li><p><code>base</code> \u2014 basic server setup (installs utilities, updates the server, installs <code>fail2ban</code>, etc.)</p></li><li><p><code>nginx</code> \u2014 installs and configures <code>nginx</code></p></li><li><p><code>app</code> \u2014 uploads the given tarball of a static HTML website to the server and unzips it.</p></li><li><p><code>ssh</code> - adds the given public key to the server</p></li></ul><p>Set up the inventory file <code>inventory.ini</code> to include the server you are going to configure When you run the playbook, it should run the roles above in sequence. You should also assign proper tags to the roles so that you can run only specific roles.</p><p>Example:</p><div><div><div><pre><code><span># Run all the roles</span>\n<span>ansible-playbook setup.yml</span>\n\n<span># Run only the app role</span>\n<span>ansible-playbook setup.yml --tags &quot;app&quot;</span>\n</code></pre></div></div></div><h3>Stretch goal</h3><p>Modify the <code>app</code> role to pull the repository from GitHub and deploy it.</p><hr/><p>Once you are done with the project, you should have a basic understanding of how Ansible works and how it can be used to manage server configuration.</p>",
+  "resources": [],
+  "published": true,
+  "order": 11,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "dockerized-service-deployment",
+  "title": "Dockerized Service",
+  "difficulty": "Intermediate",
+  "description": "Use GitHub Actions to Deploy a Dockerized Node.js Service",
+  "tags": [
+   "Node.js",
+   "Docker",
+   "DevOps"
+  ],
+  "content": "<p>The goal of this project is to dockerize a simple Node.js service and deploy it to a remote server using GitHub Actions. You will also practice secrets management.</p><h2>Requirements</h2><p>There are 4 parts to this project:</p><ul><li><p><strong>Step 1</strong> \u2014 Creating a Node.js service</p></li><li><p><strong>Step 2</strong> \u2014 Dockerizing the Node.js service</p></li><li><p><strong>Step 3</strong> \u2014 Setup a remote Linux Server</p></li><li><p><strong>Step 4</strong> \u2014 Deploying the Dockerized Node.js service to a remote server using GitHub Actions</p></li></ul><h3>Part 1: Creating a Node.js service</h3><p>You are required to create a simple Node.js service with two routes:</p><ul><li><p><code>/</code> route - which simply returns <code>Hello, world!</code></p></li><li><p><code>/secret</code> route - protected by Basic Auth</p></li></ul><p>Project should have a <code>.env</code> file with the following variables:</p><ul><li><p><code>SECRET_MESSAGE</code> - the secret message that the <code>/secret</code> route should return</p></li><li><p><code>USERNAME</code> - the username for the Basic Auth</p></li><li><p><code>PASSWORD</code> - the password for the Basic Auth</p></li></ul><p>When user visits the <code>/secret</code> route, they should be prompted for the username and password. If the username and password are correct, they should be able to see the secret message. If the username and password are incorrect, they should see an error message.</p><h3>Part 2: Dockerizing the Node.js service</h3><p>Create a Dockerfile for the Node.js service that will build a Docker image. You should be able to run the Docker image locally. Make sure that the <code>.env</code> file is not included in the Docker image.</p><h3>Part 3: Setup a remote Linux Server</h3><p>Setup a remote Linux server on either <a href=\"https://m.do.co/c/b29aa8845df8\" target=\"_blank\" rel=\"noopener noreferrer\">DigitalOcean</a>, AWS, or any other provider. You can either set it up manually by using SSH or use a mix of Ansible or Terraform from previous projects.</p><h3>Part 4: Deploy the Dockerized Node.js service</h3><p>Create a workflow that will build a Docker image and push it to the container registry. The workflow should then deploy the Docker image to the remote server. Feel free to explore secrets management in GitHub Actions. I will leave the implementation details to you.</p><hr/><p>Once you are done with the project, you will have practiced dockerizing applications, setting up remote servers, implementing CI/CD workflows and secrets management.</p>",
+  "resources": [],
+  "published": true,
+  "order": 12,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "file-integrity-checker",
+  "title": "File Integrity Checker",
+  "difficulty": "Intermediate",
+  "description": "Verify the integrity of application log files to detect tampering.",
+  "tags": [
+   "Bash",
+   "Python",
+   "Linux",
+   "Cyber Security"
+  ],
+  "content": "<p>You are required to develop a tool that verifies the integrity of log files to detect tampering. This tool can be used to enhance security measures by using techniques such as file integrity monitoring and hashing to ensure that no unauthorized changes have been made to the log files.</p><h2>Requirements</h2><p>The tool should be capable of the following:</p><ul><li><p>Accept a directory or a single log file as input.</p></li><li><p>Utilize a cryptographic hashing algorithm, such as SHA-256, to compute hashes for each log file provided.</p></li><li><p>On first use, store the computed hashes in a secure location.</p></li><li><p>For subsequent uses, compare the newly computed hashes against the previously stored ones.</p></li><li><p>Clearly report any discrepancies found as a result of the hash comparison, indicating possible file tampering.</p></li><li><p>Allow for manual re-initialization of log file integrity.</p></li></ul><p>Here is the example of how it might look like</p><div><div><div><pre><code><span>&gt; ./integrity-check init /var/log # Initializes and stores hashes of all log files in the directory</span>\n<span>&gt; Hashes stored successfully.</span>\n\n<span>&gt; ./integrity-check check /var/log/syslog</span>\n<span>&gt; Status: Modified (Hash mismatch)</span>\n<span># Optionally report the files where hashes mismatched</span>\n\n<span>&gt; ./integrity-check -check /var/log/auth.log</span>\n<span>&gt; Status: Unmodified</span>\n\n<span>&gt; ./integrity-check update /var/log/syslog</span>\n<span>&gt; Hash updated successfully.</span>\n</code></pre></div></div></div><p>After completing this project you will get the idea of hashing algorithms, security and writing scripts.</p>",
+  "resources": [],
+  "published": true,
+  "order": 13,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "linux-server-setup",
+  "title": "Linux Server Setup",
+  "difficulty": "Intermediate",
+  "description": "Learn to set up and secure a Linux server from scratch.",
+  "tags": [
+   "Linux"
+  ],
+  "content": "<p>The goal of this project is to take a fresh Linux server (e.g., a newly provisioned VPS from DigitalOcean, Linode, AWS, or any cloud provider) and configure it with essential security measures and settings that every production server should have. By the end, you will have a hardened server ready for deploying applications.</p><h2>Requirements</h2><p>You are required to perform the following tasks on a fresh Ubuntu server:</p><ul><li><p><strong>User Setup</strong>: Create a non-root user with sudo privileges. This user should be used for all future server administration instead of root.</p></li><li><p><strong>SSH Configuration</strong>: Generate an SSH key pair on your local machine, add the public key to your server, and configure the server to disable password-based authentication.</p></li><li><p><strong>Firewall Configuration</strong>: Set up UFW (Uncomplicated Firewall) to allow only SSH (port 22) by default. You should understand how to add additional rules when needed.</p></li><li><p><strong>System Updates</strong>: Update all system packages and configure automatic security updates using unattended-upgrades.</p></li><li><p><strong>Basic Hardening</strong>: Install and configure Fail2Ban to protect against brute-force SSH attacks.</p></li><li><p><strong>Server Configuration</strong>: Set the correct timezone and a meaningful hostname for your server.</p></li><li><p><strong>Service Management</strong>: Demonstrate basic systemctl commands to check the status of services, start/stop them, and enable them at boot.</p></li><li><p><strong>Log Inspection</strong>: Use journalctl to view system logs and locate common log files in <code>/var/log/</code>.</p></li><li><p><strong>Verification</strong>: Complete a security checklist confirming all configurations are in place and working correctly.</p></li></ul><h2>Learning Outcomes</h2><p>After completing this project, you will have learned how to secure a Linux server from common attack vectors, manage users and permissions, configure SSH for key-based authentication, set up a firewall, and maintain your server with automatic updates. These are foundational skills for any developer working with cloud infrastructure, deploying applications, or managing their own servers.</p>",
+  "resources": [],
+  "published": true,
+  "order": 14,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "vpn-server-setup",
+  "title": "VPN Server Setup",
+  "difficulty": "Intermediate",
+  "description": "Set up a WireGuard or OpenVPN server to secure remote access.",
+  "tags": [
+   "WireGuard"
+  ],
+  "content": "<p>The goal of this project is to set up your own VPN server to secure your internet traffic when on untrusted networks (like public WiFi) and to access your private network remotely. You will configure a VPN server using either WireGuard (modern and simple) or OpenVPN (widely compatible), and connect to it from your devices.</p><h2>Prerequisites</h2><p>Before starting this project, you should have:</p><ul><li><p>A Linux server with a public IP address (VPS from any cloud provider)</p></li><li><p>Basic Linux command-line skills</p></li><li><p>Firewall configured (UFW or iptables)</p></li><li><p>Understanding of basic networking concepts (IP addresses, ports, routing)</p></li></ul><h2>Requirements</h2><p>Choose one of the following VPN solutions and complete the setup:</p><h3>Option 1: WireGuard (Recommended)</h3><p>WireGuard is a modern, fast, and simple VPN protocol built into the Linux kernel.</p><ul><li><p>Install WireGuard on your server</p></li><li><p>Generate server and client key pairs (public and private keys)</p></li><li><p>Configure the WireGuard interface (<code>wg0.conf</code>) with appropriate IP ranges</p></li><li><p>Enable IP forwarding and configure NAT rules for traffic routing</p></li><li><p>Open the WireGuard port (default: 51820/UDP) in your firewall</p></li><li><p>Start and enable the WireGuard service</p></li><li><p>Create client configuration files for your devices</p></li></ul><h3>Option 2: OpenVPN</h3><p>OpenVPN is a mature, widely-supported VPN solution with broad client compatibility.</p><ul><li><p>Install OpenVPN and Easy-RSA on your server</p></li><li><p>Set up a Certificate Authority (CA) and generate server certificates</p></li><li><p>Configure the OpenVPN server (<code>server.conf</code>)</p></li><li><p>Enable IP forwarding and configure NAT rules</p></li><li><p>Open the OpenVPN port (default: 1194/UDP) in your firewall</p></li><li><p>Generate client certificates and create <code>.ovpn</code> configuration files</p></li></ul><h3>After Server Setup (Both Options)</h3><ul><li><p>Install the VPN client on your phone, laptop, or other devices</p></li><li><p>Import the client configuration and connect to your VPN server</p></li><li><p>Verify your traffic is routed through the VPN (check your public IP)</p></li><li><p>Test DNS resolution to ensure there are no DNS leaks</p></li><li><p>Add multiple client configurations (e.g., phone, laptop, tablet)</p></li></ul><h2>Stretch Goals</h2><ul><li><p>Configure split tunneling to only route specific traffic through the VPN</p></li><li><p>Set up a Pi-hole or AdGuard alongside your VPN for ad-blocking</p></li><li><p>Configure automatic connection on untrusted networks</p></li><li><p>Set up monitoring to track connected clients and bandwidth usage</p></li></ul><h2>Learning Outcomes</h2><p>After completing this project, you will understand how VPNs work at a technical level, including tunneling, encryption, and traffic routing. You will be able to secure your internet traffic on untrusted networks and access your private resources remotely. These skills are valuable for personal security, remote work scenarios, and managing secure connections to cloud infrastructure.</p>",
+  "resources": [],
+  "published": true,
+  "order": 15,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "blue-green-deployment",
+  "title": "Blue-Green Deployment",
+  "difficulty": "Advanced",
+  "description": "Setup a blue-green deployment strategy for your application.",
+  "tags": [
+   "Bash",
+   "DevOps",
+   "Monitoring"
+  ],
+  "content": "<p>The goal of this project is to practice setting up a blue-green deployment strategy for a simple web application. This will allow you to deploy your application in a more efficient and reliable way.</p><h2>Requirement</h2><p>You are required to take an existing application (e.g. the one you built in multi-container service project) and setup a blue-green deployment strategy for it. The goal is to deploy the next version of the application in a separate container and switch the traffic to the new container only when the new version is ready.</p><h2>Bonus</h2><ul><li><p>Setup a CI/CD pipeline to automatically deploy the application to the server when the code is pushed to the repository.</p></li><li><p>Setup a monitoring system to monitor the application and the deployment process.</p></li></ul><hr/><p>After finishing this project you will have a good understanding of how to deploy a containerized application in a more efficient way without downtime and with zero data loss.</p>",
+  "resources": [],
+  "published": true,
+  "order": 16,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "database-backup-utility",
+  "title": "Database Backup Utility",
+  "difficulty": "Advanced",
+  "description": "Build a database backup utility that can backup and restore any DB",
+  "tags": [
+   "Databases",
+   "CLI"
+  ],
+  "content": "<p>You are required to build a command-line interface (CLI) utility for backing up any type of database. The utility will support various database management systems (DBMS) such as MySQL, PostgreSQL, MongoDB, SQLite, and others. The tool will feature automatic backup scheduling, compression of backup files, storage options (local and cloud), and logging of backup activities.</p>\n<h2>Project Requirements</h2>\n<p>The CLI tool should support the following features:</p>\n<h3>Database Connectivity</h3>\n<ul>\n<li><strong>Support for Multiple DBMS:</strong> Provide support for connecting to various types of databases (e.g., MySQL, PostgreSQL, MongoDB).</li>\n<li><strong>Connection Parameters:</strong> Allow users to specify database connection parameters. Parameters may include host, port, username, password, and database name.</li>\n<li><strong>Connection Testing:</strong> Validate credentials based on the database type before proceeding with backup operations.</li>\n<li><strong>Error Handling:</strong> Implement error handling for database connection failures.</li>\n</ul>\n<h3>Backup Operations</h3>\n<ul>\n<li><strong>Backup Types:</strong> Support full, incremental, and differential backup types based on the database type and user preference.</li>\n<li><strong>Compression:</strong> Compress backup files to reduce storage space.</li>\n</ul>\n<h3>Storage Options</h3>\n<ul>\n<li><strong>Local Storage:</strong> Allow users to store backup files locally on the system.</li>\n<li><strong>Cloud Storage:</strong> Provide options to store backup files on cloud storage services like AWS S3, Google Cloud Storage, or Azure Blob Storage.</li>\n</ul>\n<h3>Logging and Notifications</h3>\n<ul>\n<li><strong>Logging:</strong> Log backup activities, including start time, end time, status, time taken, and any errors encountered.</li>\n<li><strong>Notifications:</strong> Optionally send slack notification on completion of backup operations.</li>\n</ul>\n<h3>Restore Operations</h3>\n<ul>\n<li><strong>Restore Backup:</strong> Implement a restore operation to recover the database from a backup file.</li>\n<li><strong>Selective Restore:</strong> Provide options for selective restoration of specific tables or collections if supported by the DBMS.</li>\n</ul>\n<h2>Constraints</h2>\n<p>Feel free to use any programming language or framework of your choice to implement the database backup utility. Ensure that the tool is well-documented and easy to use. You can leverage existing libraries or tools for database connectivity and backup operations.</p>\n<ul>\n<li>The tool should be designed to handle large databases efficiently.</li>\n<li>Ensure that the backup and restore operations are secure and reliable.</li>\n<li>The utility should be user-friendly and provide clear instructions for usage (e.g., help command).</li>\n<li>Consider the performance implications of backup operations on the database server.</li>\n<li>Implement proper error handling and logging mechanisms to track backup activities.</li>\n<li>Ensure compatibility with different operating systems (Windows, Linux, macOS).</li>\n</ul>\n<hr /> <p>Working on this project will help you gain a deeper understanding of database management systems, backup strategies, command-line interface development, and error handling. You will also learn about cloud storage integration and logging mechanisms. This project will enhance your skills in programming, database management, and system administration.</p>",
+  "resources": [],
+  "published": true,
+  "order": 17,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "monitoring",
+  "title": "Prometheus and Grafana",
+  "difficulty": "Advanced",
+  "description": "Setup monitoring using Prometheus and visualize metrics in Grafana.",
+  "tags": [
+   "Bash",
+   "DevOps",
+   "Monitoring"
+  ],
+  "content": "<p>The goal of this project is to implement a comprehensive monitoring system for your server infrastructure using Prometheus for metric collection and Grafana for visualization. This setup will provide real-time insights into your server&#x27;s performance, resource utilization, and overall health.</p><h2>Requirements</h2><p>To begin this project, you&#x27;ll need:</p><ul><li><p>A running server to monitor. You can use an existing server from a previous project or setup a new server on <a href=\"https://m.do.co/c/b29aa8845df8\" target=\"_blank\" rel=\"noopener noreferrer\">Digital Ocean</a> or another cloud provider</p></li><li><p>An application running on the server using some dependencies e.g., Nginx, Node.js, or others.</p></li></ul><p>Once your server is operational, you&#x27;ll proceed with setting up Prometheus and Grafana.</p><h3>Prometheus Setup</h3><p>Prometheus is a powerful, open-source monitoring and alerting toolkit. Follow these steps to set it up:</p><ul><li><p>Install Prometheus on your server</p></li><li><p>Configure prometheus for scarping intervals, endpoints and retention policies</p></li><li><p>Install and configure exporters for System metrics (CPU, memory, disk, network). Also setup additional exporters for services like Nginx, MySQL, MongoDB, etc.</p></li><li><p>Implement custom exporters or instrumentation for application-specific metrics</p></li></ul><p>Prometheus offers extensive data collection capabilities and a flexible query language (PromQL) for data analysis.</p><h3>Grafana Configuration</h3><p>Grafana provides customizable dashboards for your metrics. You can setup a dashboard for system metrics and another for application metrics. Follow these steps:</p><ul><li><p>Install Grafana on your server</p></li><li><p>Connect Grafana to Prometheus as a data source</p></li><li><p>Create dashboards for various metrics:</p><ul><li><p>System overview (CPU, memory, disk, network)</p></li><li><p>Application-specific metrics</p></li><li><p>Custom panels using PromQL queries</p></li></ul></li><li><p>Set up user authentication and authorization for your Grafana instance</p></li></ul><h3>Advanced Goals</h3><p>For those looking to expand their skills and create a more robust monitoring system, consider implementing these advanced features:</p><ul><li><p>Set up alerting rules in Prometheus and configure notification channels in Grafana (e.g., email, Slack)</p></li><li><p>Implement Prometheus recording rules to optimize query performance</p></li><li><p>Use Prometheus service discovery for automatic monitoring of dynamic environments</p></li><li><p>Integrate log aggregation using Loki and correlate logs with metrics in Grafana</p></li><li><p>Create a custom exporter for a specific application or service you&#x27;re running</p></li></ul><hr/><p>This project will provide you with hands-on experience in setting up a production-grade monitoring system. You&#x27;ll gain valuable skills in metric collection, data visualization, and system observability, which are crucial for maintaining reliable and performant infrastructure.</p>",
+  "resources": [],
+  "published": true,
+  "order": 18,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ },
+ {
+  "id": "service-discovery",
+  "title": "Service Discovery",
+  "difficulty": "Advanced",
+  "description": "Setup service discovery with dummy services and Consul",
+  "tags": [
+   "DevOps",
+   "Consul",
+   "API Gateway",
+   "Monitoring"
+  ],
+  "content": "<p>The goal of this project is to help you understand how service discovery works and how to setup Consul to manage your services. The learning objectives are:</p><ul><li><p>Understand how services register with Consul</p></li><li><p>Learn how to query Consul for service information</p></li><li><p>Implement a basic service discovery mechanism</p></li><li><p>Understand service-to-service communication in a microservices architecture</p></li></ul><h2>Requirements</h2><p>The project has multiple parts:</p><h3>Dummy Services</h3><p>You are required to create 3 dummy services, each service will just have a dummy endpoint (e.g. <code>/info</code>) that returns the current timestamp and the service name (e.g. Service A, Service B and Service C). Services should register themselves with Consul on startup.</p><h3>API Gateway</h3><p>API gateway acts as a single point of entry for the application. It will be responsible for discovering the services using Consul&#x27;s DNS interface or the API. The API gateway should be able to route requests to the appropriate service.</p><h3>Consul</h3><p>Consul will be used to store the service information and to provide a single point of contact for the API gateway to discover the services.</p><hr/><p>Once you have completed the project, you should have a basic understanding of how service discovery works and how to setup Consul to manage your services.</p>",
+  "resources": [],
+  "published": true,
+  "order": 19,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "updatedAt": "2026-11-29T00:00:00.000Z"
+ }
+]

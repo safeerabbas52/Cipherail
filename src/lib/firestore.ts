@@ -29,6 +29,7 @@ import type {
   Cheatsheet,
   CtfChallenge,
   NodeStatus,
+  Project,
   RoadmapEdge,
   RoadmapNode,
   RoadmapPhase,
@@ -314,6 +315,9 @@ export function subscribeChallenges(cb: (items: CtfChallenge[]) => void): Unsubs
 export function subscribeCheatsheets(cb: (items: Cheatsheet[]) => void): Unsubscribe {
   return subscribeCollection<Cheatsheet>("cheatsheets", cb, [orderBy("order")]);
 }
+export function subscribeProjects(cb: (items: Project[]) => void): Unsubscribe {
+  return subscribeCollection<Project>("projects", cb, [orderBy("order")]);
+}
 export function subscribeBriefings(cb: (items: Briefing[]) => void): Unsubscribe {
   return subscribeCollection<Briefing>("briefings", cb, [orderBy("date", "desc")]);
 }
@@ -426,6 +430,10 @@ export async function saveChallenge(challenge: CtfChallenge): Promise<void> {
       flag,
     });
   }
+}
+
+export async function saveProject(project: Project): Promise<void> {
+  await upsertDoc("projects", project);
 }
 
 export async function getChallengeFlags(): Promise<Record<string, string>> {

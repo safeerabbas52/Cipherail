@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, FolderKanban, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { PROJECT_IDEAS, type ProjectDifficulty } from "@/data/projects";
+import type { ProjectDifficulty } from "@/data/projects";
+import { useData } from "@/components/providers/DataProvider";
+import { visibleProjects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const difficulties: Array<ProjectDifficulty | "all"> = [
@@ -20,29 +22,33 @@ const difficultyStyles: Record<ProjectDifficulty, string> = {
 };
 
 export function ProjectsPage() {
+  const { projects } = useData();
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState<ProjectDifficulty | "all">("all");
 
+  const catalogue = useMemo(() => visibleProjects(projects), [projects]);
+
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return PROJECT_IDEAS.filter((project) => {
+    return catalogue.filter((project) => {
       if (difficulty !== "all" && project.difficulty !== difficulty) return false;
       if (!term) return true;
       return (
         project.title.toLowerCase().includes(term) ||
-        project.description.toLowerCase().includes(term)
+        project.description.toLowerCase().includes(term) ||
+        project.tags.some((tag) => tag.toLowerCase().includes(term))
       );
     });
-  }, [query, difficulty]);
+  }, [catalogue, query, difficulty]);
 
   const counts = useMemo(
     () => ({
-      all: PROJECT_IDEAS.length,
-      Beginner: PROJECT_IDEAS.filter((p) => p.difficulty === "Beginner").length,
-      Intermediate: PROJECT_IDEAS.filter((p) => p.difficulty === "Intermediate").length,
-      Advanced: PROJECT_IDEAS.filter((p) => p.difficulty === "Advanced").length,
+      all: catalogue.length,
+      Beginner: catalogue.filter((p) => p.difficulty === "Beginner").length,
+      Intermediate: catalogue.filter((p) => p.difficulty === "Intermediate").length,
+      Advanced: catalogue.filter((p) => p.difficulty === "Advanced").length,
     }),
-    []
+    [catalogue]
   );
 
   return (
@@ -60,7 +66,7 @@ export function ProjectsPage() {
               </span>
             </h1>
             <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
-              {PROJECT_IDEAS.length} hands-on cybersecurity projects — DNS, SSH, firewalls, backups,
+              {catalogue.length} hands-on cybersecurity projects — DNS, SSH, firewalls, backups,
               log analysis, monitoring and hardened deployments. Build them to prove your skills.
             </p>
           </div>
@@ -112,8 +118,8 @@ export function ProjectsPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
             <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
+              key={project.id}
+              href={`/projects/${project.id}`}
               className="panel card-hover group flex flex-col p-5"
             >
               <div className="flex items-center justify-between gap-2">

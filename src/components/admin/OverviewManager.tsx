@@ -1,15 +1,15 @@
 "use client";
 
-import { ArrowRight, Database, Flag, Link2, Network, Sparkles, Terminal, Users } from "lucide-react";
+import { ArrowRight, Database, Flag, FolderKanban, Link2, Network, Sparkles, Terminal, Users } from "lucide-react";
 import { useState } from "react";
 import { useData } from "@/components/providers/DataProvider";
 import { seedDatabase } from "@/lib/firestore";
 import { Notice, SectionHeader } from "./ui";
 
-type Target = "nodes" | "guides" | "challenges" | "content" | "reports" | "users" | "backup" | "ai";
+type Target = "nodes" | "guides" | "challenges" | "content" | "projects" | "reports" | "users" | "backup" | "ai";
 
 export function OverviewManager({ onNavigate }: { onNavigate: (tab: Target) => void }) {
-  const { nodes, phases, edges, challenges, cheatsheets, briefings, reports, announcements } = useData();
+  const { nodes, phases, edges, challenges, cheatsheets, projects, briefings, reports, announcements } = useData();
   const [seeding, setSeeding] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -33,6 +33,7 @@ export function OverviewManager({ onNavigate }: { onNavigate: (tab: Target) => v
     { label: "CTF challenges", value: challenges.length, icon: Flag, tab: "challenges" as Target, color: "text-rose-500" },
     { label: "Cheatsheets", value: cheatsheets.length, icon: Terminal, tab: "content" as Target, color: "text-emerald-500" },
     { label: "Briefings", value: briefings.length, icon: Database, tab: "content" as Target, color: "text-blue-500" },
+    { label: "Practice projects", value: projects.length, icon: FolderKanban, tab: "projects" as Target, color: "text-cyan-500" },
     { label: "Open reports", value: reports.filter((r) => r.status === "open").length, icon: Link2, tab: "reports" as Target, color: "text-orange-500" },
     { label: "Announcements", value: announcements.length, icon: Users, tab: "settings" as Target, color: "text-indigo-500" },
   ];
@@ -81,6 +82,7 @@ export function OverviewManager({ onNavigate }: { onNavigate: (tab: Target) => v
           <div className="mt-3 space-y-2">
             <button onClick={() => onNavigate("nodes")} className="btn-outline w-full justify-between">Add or reorder roadmap nodes <ArrowRight className="h-4 w-4" /></button>
             <button onClick={() => onNavigate("challenges")} className="btn-outline w-full justify-between">Create a new CTF challenge <ArrowRight className="h-4 w-4" /></button>
+            <button onClick={() => onNavigate("projects")} className="btn-outline w-full justify-between">Add or edit practice projects <ArrowRight className="h-4 w-4" /></button>
             <button onClick={() => onNavigate("users")} className="btn-outline w-full justify-between">Manage users and roles <ArrowRight className="h-4 w-4" /></button>
             <button onClick={() => onNavigate("ai")} className="btn-outline w-full justify-between">Tune Gemini guardrails & quotas <ArrowRight className="h-4 w-4" /></button>
           </div>
