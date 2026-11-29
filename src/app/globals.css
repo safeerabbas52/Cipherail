@@ -17,7 +17,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-[#070b14] dark:text-slate-100;
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-[#050b14] dark:text-slate-100;
   }
   ::selection {
     @apply bg-sky-400/30 text-sky-200;
@@ -31,7 +31,7 @@
     height: 6px;
   }
   *::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-slate-400/40 hover:bg-slate-400/60 transition-colors;
+    @apply rounded-full bg-slate-400/40 transition-colors hover:bg-slate-400/60;
   }
   *::-webkit-scrollbar-track {
     background: transparent;
@@ -43,7 +43,7 @@
     @apply rounded-2xl border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#0f172a]/70;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
     @apply btn bg-sky-600 text-white shadow-lg shadow-sky-500/20 hover:bg-sky-500 hover:shadow-sky-500/30 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400;
@@ -55,16 +55,16 @@
     @apply btn border border-slate-200/80 bg-white/50 text-slate-700 hover:bg-slate-100/80 dark:border-slate-700/80 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:bg-slate-800/80;
   }
   .btn-amber {
-    @apply btn bg-amber-400 text-slate-950 font-semibold shadow-lg shadow-amber-400/20 hover:bg-amber-300;
+    @apply btn bg-amber-400 font-semibold text-slate-950 shadow-lg shadow-amber-400/20 hover:bg-amber-300;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100;
+    @apply w-full rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100;
   }
   .label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide;
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide;
   }
   .card-hover {
     @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/5 dark:hover:shadow-sky-400/5;
@@ -106,24 +106,24 @@
 .prose-cyber h2,
 .prose-cyber h3,
 .prose-cyber h4 {
-  @apply mb-3 mt-6 font-semibold text-slate-900 dark:text-slate-100 tracking-tight;
+  @apply mb-3 mt-6 font-semibold tracking-tight text-slate-900 dark:text-slate-100;
 }
 .prose-cyber h1 { @apply text-2xl; }
 .prose-cyber h2 { @apply text-xl; }
 .prose-cyber h3 { @apply text-lg; }
 .prose-cyber h4 { @apply text-base; }
-.prose-cyber p { @apply my-3.5; }
-.prose-cyber ul { @apply my-3.5 list-disc space-y-1.5 pl-5; }
-.prose-cyber ol { @apply my-3.5 list-decimal space-y-1.5 pl-5; }
+.prose-cyber p { @apply my-4; }
+.prose-cyber ul { @apply my-4 list-disc space-y-2 pl-5; }
+.prose-cyber ol { @apply my-4 list-decimal space-y-2 pl-5; }
 .prose-cyber a {
   @apply font-medium text-sky-600 underline decoration-sky-400/40 underline-offset-4 transition-colors hover:text-sky-500 dark:text-sky-400;
 }
 .prose-cyber strong { @apply font-semibold text-slate-900 dark:text-slate-100; }
 .prose-cyber code {
-  @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-amber-600 dark:bg-slate-800 dark:text-amber-300 border border-slate-200/50 dark:border-slate-700/50;
+  @apply rounded-md border border-slate-200/50 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-amber-600 dark:border-slate-700/50 dark:bg-slate-800 dark:text-amber-300;
 }
 .prose-cyber pre {
-  @apply my-5 overflow-x-auto rounded-2xl border border-slate-200/70 bg-slate-950/95 p-4.5 text-[12.5px] leading-6 text-slate-100 shadow-2xl dark:border-white/10;
+  @apply my-5 overflow-x-auto rounded-2xl border border-slate-200/70 bg-slate-950/95 p-4 text-[12px] leading-6 text-slate-100 shadow-2xl dark:border-white/10;
 }
 .prose-cyber pre code {
   padding: 0;
@@ -138,7 +138,7 @@
   @apply my-1;
 }
 .prose-cyber blockquote {
-  @apply my-5 rounded-r-xl border-l-4 border-sky-400 bg-sky-500/5 py-3 pl-4.5 italic text-slate-600 dark:text-slate-300;
+  @apply my-5 rounded-r-xl border-l-4 border-sky-400 bg-sky-500/5 py-3 pl-4 italic text-slate-600 dark:text-slate-300;
 }
 .prose-cyber img {
   @apply my-5 max-w-full rounded-2xl border border-slate-200/70 shadow-md dark:border-white/10;
