@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: {
+        deepSlate: "#050b14",
           light: "#F8FAFC",
-          dark: "#090D16",
+          dark: "#050b14",
         },
         card: {
           light: "#FFFFFF",
