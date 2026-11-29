@@ -1,8 +1,29 @@
+"use client";
 
-import { useState } from "react";
-import { MessageSquare, Send } from "lucide-react";
-import { saveDoc } from "@/lib/firestore";
-import { uid } from "@/lib/utils";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  ChevronDown,
+  Command,
+  Github,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Moon,
+  Search,
+  Send,
+  Sparkles,
+  Sun,
+  Trophy,
+  User as UserIcon,
+  X,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { useData } from "@/components/providers/DataProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
+import { upsertDoc } from "@/lib/firestore";
+import { cn, uid } from "@/lib/utils";
 
 function FeedbackButton() {
   const [open, setOpen] = useState(false);
@@ -14,10 +35,10 @@ function FeedbackButton() {
     e.preventDefault();
     if (!message.trim()) return;
     try {
-      await saveDoc("feedback", { id: uid("fb"), message, email, createdAt: new Date().toISOString(), status: "open" });
+      await upsertDoc("feedback", { id: uid("fb"), message, email, createdAt: new Date().toISOString(), status: "open" });
       setSent(true);
       setTimeout(() => { setSent(false); setOpen(false); setMessage(""); }, 2500);
-    } catch (err) { alert("Could not send feedback."); }
+    } catch { alert("Could not send feedback."); }
   };
 
   return (
@@ -48,30 +69,6 @@ function FeedbackButton() {
     </>
   );
 }
-
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  Sparkles,
-  ChevronDown,
-  Command,
-  Github,
-  LogOut,
-  Menu,
-  Moon,
-  Search,
-  Sun,
-  Trophy,
-  User as UserIcon,
-  X,
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { useAuth } from "@/components/providers/AuthProvider";
-import { useData } from "@/components/providers/DataProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
-import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },

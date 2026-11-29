@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Circle,
   Flag,
   Network,
   Sparkles,
@@ -46,7 +45,7 @@ const dot: Record<NodeStatus, string> = {
 export function RoadmapPage() {
   const {
     phases, nodes, progress, roleFilter, setRoleFilter,
-    setOnboardingOpen, openNode, challenges, goal,
+    setOnboardingOpen, openNode, goal,
   } = useData();
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState<Record<string, boolean>>({ "phase-1": true });
@@ -183,5 +182,6 @@ export function RoadmapPage() {
           );
         })}
       </div>
-
-      
+    </div>
+  );
+}

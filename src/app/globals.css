@@ -46,7 +46,7 @@ body {
 
 }
 
-{
+* {
 scrollbar-width: thin;
 
 scrollbar-color: rgb(148 163 184 / 0.45) transparent;
