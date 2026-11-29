@@ -127,7 +127,30 @@ export function DashboardPage() {
   const topicsDone = Object.values(progress).filter((s) => s === "done").length;
   const challengesSolved = Object.keys(solvedChallenges).length;
   const quizzesTaken = activity.reduce((sum, day) => sum + day.quizzesTaken, 0);
+  const totalTopics = nodes.length;
+  const knowledgePercent = totalTopics
+    ? Math.round((topicsDone / totalTopics) * 100)
+    : 0;
 
+  /* ----- Rank progress (computed from RANKS) ----------------------------- */
+  const rankIndex = RANKS.reduce(
+    (acc, rank, idx) => (totalPoints >= rank.minPoints ? idx : acc),
+    0
+  );
+  const currentRank = RANKS[rankIndex];
+  const nextRank = RANKS[rankIndex + 1] ?? null;
+  const rankSpan = nextRank ? nextRank.minPoints - currentRank.minPoints : 0;
+  const rankPercent = nextRank
+    ? Math.max(
+        0,
+        Math.min(
+          100,
+          ((totalPoints - currentRank.minPoints) / rankSpan) * 100
+        )
+      )
+    : 100;
+
+  /* ----- Stats array ----------------------------------------------------- */
   const stats: StatCardProps[] = [
     {
       label: "Total points",
@@ -171,19 +194,13 @@ export function DashboardPage() {
       icon: Brain,
       tone: "bg-indigo-100 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-300",
     },
+    {
+      label: "Knowledge coverage",
+      value: `${knowledgePercent}%`,
+      icon: Brain,
+      tone: "bg-cyan-100 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300",
+    },
   ];
-
-  /* ----- Rank progress (computed from RANKS) ----------------------------- */
-  const rankIndex = RANKS.reduce(
-    (acc, rank, index) => (totalPoints >= rank.minPoints ? index : acc),
-    0
-  );
-  const currentRank = RANKS[rankIndex];
-  const nextRank = RANKS[rankIndex + 1] ?? null;
-  const rankSpan = nextRank ? nextRank.minPoints - currentRank.minPoints : 0;
-  const rankPercent = nextRank
-    ? Math.max(0, Math.min(100, ((totalPoints - currentRank.minPoints) / rankSpan) * 100))
-    : 100;
 
   /* ----- Activity heatmap (last 12 weeks) -------------------------------- */
   const heatCells = useMemo(() => {

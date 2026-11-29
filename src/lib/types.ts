@@ -42,7 +42,11 @@ export interface RoadmapNode {
   roles: CareerRole[];
   order: number;
   position: { x: number; y: number };
+  /** Concise TL;DR (max ~140 chars). Optional for backward compatibility. */
+  shortDescription?: string;
+  /** Legacy field – may contain full description; keep for compatibility. */
   summary: string;
+  /** Structured deep dive – shown in Study Guide → Overview. */
   studyGuide: StudyGuide;
   createdAt?: string;
   updatedAt?: string;
