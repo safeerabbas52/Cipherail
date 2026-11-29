@@ -1,8 +1,38 @@
+"use client";
 
-import { useState } from "react";
-import { MessageSquare, Send } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  MessageSquare,
+  Send,
+  Sparkles,
+  ChevronDown,
+  Command,
+  Github,
+  LogOut,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  Trophy,
+  User as UserIcon,
+  X,
+} from "lucide-react";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { useData } from "@/components/providers/DataProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { saveDoc } from "@/lib/firestore";
-import { uid } from "@/lib/utils";
+import { uid, cn } from "@/lib/utils";
+
+const links = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/", label: "Roadmap" },
+  { href: "/projects", label: "Projects" },
+  { href: "/challenges", label: "Challenges" },
+  { href: "/cheatsheets", label: "Cheatsheets" },
+  { href: "/leaderboard", label: "Leaderboard" },
+];
 
 function FeedbackButton() {
   const [open, setOpen] = useState(false);
@@ -48,39 +78,6 @@ function FeedbackButton() {
     </>
   );
 }
-
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  Sparkles,
-  ChevronDown,
-  Command,
-  Github,
-  LogOut,
-  Menu,
-  Moon,
-  Search,
-  Sun,
-  Trophy,
-  User as UserIcon,
-  X,
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { useAuth } from "@/components/providers/AuthProvider";
-import { useData } from "@/components/providers/DataProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
-import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/", label: "Roadmap" },
-  { href: "/projects", label: "Projects" },
-  { href: "/challenges", label: "Challenges" },
-  { href: "/cheatsheets", label: "Cheatsheets" },
-  { href: "/leaderboard", label: "Leaderboard" },
-];
 
 function BrandMark() {
   return (
@@ -294,3 +291,4 @@ export function Footer() {
     </footer>
   );
 }
+
