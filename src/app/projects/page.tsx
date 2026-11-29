@@ -3,7 +3,7 @@ import { ProjectsPage } from "@/components/projects/ProjectsPage";
 
 export const metadata = {
   title: "Practice Projects — CIPHERAIL",
-  description: "112 hands-on project ideas from roadmap.sh, filtered by difficulty.",
+  description: "Hands-on cybersecurity projects for DNS, SSH, backups, monitoring and hardened deployments.",
 };
 
 export default function ProjectsRoute() {

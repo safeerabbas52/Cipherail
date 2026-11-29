@@ -60,8 +60,8 @@ export function ProjectsPage() {
               </span>
             </h1>
             <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
-              {PROJECT_IDEAS.length} hands-on project ideas from roadmap.sh, from beginner scripts
-              to production-grade systems. Pick one, build it, and add it to your portfolio.
+              {PROJECT_IDEAS.length} hands-on cybersecurity projects — DNS, SSH, firewalls, backups,
+              log analysis, monitoring and hardened deployments. Build them to prove your skills.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

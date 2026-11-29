@@ -11,6 +11,7 @@ import { RoadmapManager } from "./RoadmapManager";
 import { StudyGuideEditor } from "./StudyGuideEditor";
 import { ChallengeManager } from "./ChallengeManager";
 import { ContentManager } from "./ContentManager";
+import { ProjectsManager } from "./ProjectsManager";
 import { ReportsManager } from "./ReportsManager";
 import { SettingsManager } from "./SettingsManager";
 import { UsersManager } from "./UsersManager";
@@ -24,6 +25,7 @@ type Tab =
   | "guides"
   | "challenges"
   | "content"
+  | "projects"
   | "reports"
   | "settings"
   | "users"
@@ -36,6 +38,7 @@ const tabs: Array<{ id: Tab; label: string }> = [
   { id: "guides", label: "Study Guides" },
   { id: "challenges", label: "CTF Challenges" },
   { id: "content", label: "Cheatsheets & Briefings" },
+  { id: "projects", label: "Practice Projects" },
   { id: "reports", label: "Broken Links" },
   { id: "settings", label: "Site Settings" },
   { id: "users", label: "Users & Roles" },
@@ -143,6 +146,7 @@ export function AdminPage() {
           {tab === "guides" && <StudyGuideEditor initialEditId={editId} />}
           {tab === "challenges" && <ChallengeManager />}
           {tab === "content" && <ContentManager />}
+          {tab === "projects" && <ProjectsManager />}
           {tab === "reports" && <ReportsManager />}
           {tab === "settings" && <SettingsManager />}
           {tab === "users" && <UsersManager />}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Clock3 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { PROJECT_IDEAS } from "@/data/projects";
 import details from "@/data/project-details.json";
 import { cn } from "@/lib/utils";
@@ -61,19 +61,6 @@ export default async function ProjectDetailPage({
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-400">
           {project.description}
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock3 className="h-3.5 w-3.5" /> Self-paced build
-          </span>
-          <a
-            href={`https://roadmap.sh/projects/${project.slug}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-sky-500 hover:underline"
-          >
-            Original on roadmap.sh <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
       </header>
 
       <article className="panel p-6 sm:p-8">
