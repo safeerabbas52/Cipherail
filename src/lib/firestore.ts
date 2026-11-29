@@ -345,7 +345,6 @@ export async function getAiConfig(): Promise<AiConfig> {
     dailyQuizLimit: 10,
     model: "gemini-2.5-flash",
   };
-  // Do not persist from the client: only admins may write this document.
   return fallback;
 }
 
@@ -362,7 +361,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       { id: uid("link"), type: "article", title: "Reddit /r/netsec", url: "https://reddit.com/r/netsec" },
     ],
   };
-  // Do not persist from the client: only admins may write this document.
   return fallback;
 }
 
@@ -393,6 +391,8 @@ export async function upsertDoc<T extends { id: string }>(
   await setDoc(doc(db, path, value.id), { ...value, updatedAt: new Date().toISOString() });
 }
 
+export const saveDoc = upsertDoc;
+
 export async function removeDoc(path: string, id: string): Promise<void> {
   await deleteDoc(doc(db, path, id));
 }
@@ -417,7 +417,6 @@ export async function reorderDocs(
   await batch.commit();
 }
 
-/** Save a challenge, keeping its verification flag in an admin-only collection. */
 export async function saveChallenge(challenge: CtfChallenge): Promise<void> {
   const { flag, ...publicChallenge } = challenge;
   await setDoc(doc(db, "challenges", challenge.id), {
@@ -491,7 +490,6 @@ export async function seedDatabase(): Promise<{
     ...briefings.map((item) => ({ path: `briefings/${item.id}`, data: { ...item } })),
   ];
 
-  // Firestore allows at most 500 operations per batch.
   for (let i = 0; i < writes.length; i += 400) {
     const batch = writeBatch(db);
     writes.slice(i, i + 400).forEach((w) => batch.set(doc(db, w.path), w.data));
@@ -546,3 +544,4 @@ export async function importBackup(data: Record<string, unknown[]>): Promise<voi
 }
 
 export { serverTimestamp };
+
