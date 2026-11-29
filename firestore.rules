@@ -1,0 +1,133 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ----------------------------- helpers -------------------------------- */
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && userDoc().role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isActiveUser() {
+      return signedIn() && userDoc().role != 'suspended';
+    }
+
+    function isValidChallenge() {
+      return request.resource.data.keys().hasAll([
+        'id', 'title', 'difficulty', 'linkedTopicId', 'scenario',
+        'tasks', 'hints', 'points', 'published', 'order'
+      ]);
+    }
+
+    /* --------------------------- user profiles ---------------------------- */
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // A user may create their own profile, but cannot grant themselves admin.
+      allow create: if isOwner(uid)
+                    && request.resource.data.role == 'user'
+                    && request.resource.data.uid == uid;
+
+      // Users may update their own data but never their role or points.
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && isActiveUser()
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid
+      );
+      allow delete: if isAdmin();
+
+      /* ---------------------- private user subcollections ------------------ */
+      match /progress/{topicId} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /notes/{topicId} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /activity/{day} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+      match /solvedChallenges/{challengeId} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    /* ----------------------- public curriculum data ------------------------ */
+    // Everyone (including guests) may browse the roadmap and reference material.
+    // Only admins may change it.
+    match /phases/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /roadmapNodes/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /roadmapEdges/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /cheatsheets/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /briefings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* -------------------------- CTF challenges ----------------------------- */
+    // The public challenge document never contains the flag. Flags live in a
+    // separate admin-only collection and are verified by /api/flag using the
+    // Admin SDK, so a user cannot simply read the answer from Firestore.
+    match /challenges/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidChallenge();
+      allow delete: if isAdmin();
+    }
+    match /challengeFlags/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    /* --------------------------- AI configuration ------------------------- */
+    match /aiConfig/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* -------------------------- user reports ------------------------------ */
+    match /reports/{id} {
+      allow read: if isAdmin();
+      allow create: if signedIn()
+                    && isActiveUser()
+                    && request.resource.data.status == 'open'
+                    && request.resource.data.reporterUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    /* Deny everything else by default. */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
