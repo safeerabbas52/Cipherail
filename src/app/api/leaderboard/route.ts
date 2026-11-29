@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
   );
 
   const leaderboard = rows
-    .filter((row) => row.points > 0)
+    .filter((row) => row.uid)
     .sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName))
     .slice(0, 50);
 

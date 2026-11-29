@@ -75,7 +75,7 @@ export function AITutorPanel() {
   const send = useCallback(async (text?: string) => {
     const message = (text ?? input).trim();
     if (!message || busy) return;
-    if (!requireAuth("Sign in to chat with the AI Tutor.")) return;
+    if (!requireAuth("Sign in to chat with the Rail AI.")) return;
 
     const history = messages.map((m) => ({ role: m.role, text: m.text }));
     setMessages((prev) => [...prev, { role: "user", text: message }]);

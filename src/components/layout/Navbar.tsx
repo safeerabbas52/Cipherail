@@ -1,3 +1,54 @@
+
+import { useState } from "react";
+import { MessageSquare, Send } from "lucide-react";
+import { saveDoc } from "@/lib/firestore";
+import { uid } from "@/lib/utils";
+
+function FeedbackButton() {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+    try {
+      await saveDoc("feedback", { id: uid("fb"), message, email, createdAt: new Date().toISOString(), status: "open" });
+      setSent(true);
+      setTimeout(() => { setSent(false); setOpen(false); setMessage(""); }, 2500);
+    } catch (err) { alert("Could not send feedback."); }
+  };
+
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-sky-500 dark:text-slate-400">
+        <MessageSquare className="h-3.5 w-3.5" /> Feedback
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+          <div className="panel w-full max-w-md p-6">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Send Feedback</h3>
+            <p className="mt-1 text-xs text-slate-500">Help us improve CIPHERAIL. What can we do better?</p>
+            {sent ? (
+              <p className="my-6 text-center text-sm font-semibold text-emerald-500">Thank you! Feedback received.</p>
+            ) : (
+              <form onSubmit={submit} className="mt-4 space-y-3">
+                <textarea rows={4} className="input" placeholder="Your comments, feature requests or bug reports..." value={message} onChange={e => setMessage(e.target.value)} required />
+                <input type="email" className="input" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button type="button" onClick={() => setOpen(false)} className="btn-outline h-9 text-xs">Cancel</button>
+                  <button type="submit" className="btn-primary h-9 text-xs"><Send className="h-3.5 w-3.5" /> Submit</button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 "use client";
 
 import Link from "next/link";
@@ -134,7 +185,7 @@ export function Navbar() {
           </button>
           <button
             aria-label="Toggle AI tutor"
-            title="AI Tutor"
+            title="Rail AI"
             onClick={() => {
               if (!aiPanelOpen && !requireAuth("Sign in to use the AI tutor.")) return;
               setAiPanelOpen(!aiPanelOpen);
@@ -232,7 +283,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200/70 py-8 dark:border-white/[0.06]">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-6 text-xs text-slate-500 sm:flex-row">
-        <p>© {new Date().getFullYear()} CIPHERAIL. Built for ethical learning and authorized labs only.</p>
+        <p><FeedbackButton /> © {new Date().getFullYear()} CIPHERAIL. Built for ethical learning and authorized labs only.</p>
         <div className="flex items-center gap-4">
           <a href="https://owasp.org/" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-slate-800 dark:hover:text-slate-200">
             <Github className="h-3.5 w-3.5" /> OWASP

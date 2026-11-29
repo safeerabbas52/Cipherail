@@ -184,25 +184,4 @@ export function RoadmapPage() {
         })}
       </div>
 
-      {/* CTA strip */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Link href="/challenges" className="card-hover flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-400/10 dark:text-amber-300"><Flag className="h-5 w-5" /></span>
-          <span>
-            <span className="block text-sm font-bold text-slate-900 dark:text-white">{challenges.filter((c) => c.published).length} hands-on CTF labs</span>
-            <span className="text-xs text-slate-500">Practice what you learn and earn points.</span>
-          </span>
-          <ArrowRight className="ml-auto h-4 w-4 text-slate-400" />
-        </Link>
-        <Link href="/cheatsheets" className="card-hover flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300"><Circle className="h-5 w-5" /></span>
-          <span>
-            <span className="block text-sm font-bold text-slate-900 dark:text-white">Command cheatsheets</span>
-            <span className="text-xs text-slate-500">Nmap, Wireshark, Metasploit and more.</span>
-          </span>
-          <ArrowRight className="ml-auto h-4 w-4 text-slate-400" />
-        </Link>
-      </div>
-    </div>
-  );
-}
+      
