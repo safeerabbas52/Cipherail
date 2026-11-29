@@ -195,7 +195,7 @@ export function Navbar() {
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             onClick={() => setPaletteOpen(true)}
-            className="glass hidden h-9 items-center gap-2 rounded-full px-3.5 text-[13px] text-slate-500 transition-colors hover:border-sky-300/50 dark:text-slate-400 lg:flex"
+            className="btn-ghost hidden h-9 items-center gap-2 rounded-full px-3.5 text-[13px] text-slate-500 hover:bg-slate-100 dark:text-slate-400 lg:flex"
           >
             <Search className="h-4 w-4" />
             <span>Search anything...</span>
@@ -248,7 +248,7 @@ export function Navbar() {
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
               </button>
               {profileOpen && (
-                <div className="glass absolute right-0 top-11 w-60 rounded-2xl p-1.5 shadow-2xl animate-fade-in">
+                <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-1.5 shadow-2xl animate-fade-in">
                   <div className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {profile?.displayName}
