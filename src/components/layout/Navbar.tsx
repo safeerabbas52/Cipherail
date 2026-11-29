@@ -1,11 +1,59 @@
+
+import { useState } from "react";
+import { MessageSquare, Send } from "lucide-react";
+import { saveDoc } from "@/lib/firestore";
+import { uid } from "@/lib/utils";
+
+function FeedbackButton() {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+    try {
+      await saveDoc("feedback", { id: uid("fb"), message, email, createdAt: new Date().toISOString(), status: "open" });
+      setSent(true);
+      setTimeout(() => { setSent(false); setOpen(false); setMessage(""); }, 2500);
+    } catch (err) { alert("Could not send feedback."); }
+  };
+
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-sky-500 dark:text-slate-400">
+        <MessageSquare className="h-3.5 w-3.5" /> Feedback
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+          <div className="panel w-full max-w-md p-6">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Send Feedback</h3>
+            <p className="mt-1 text-xs text-slate-500">Help us improve CIPHERAIL. What can we do better?</p>
+            {sent ? (
+              <p className="my-6 text-center text-sm font-semibold text-emerald-500">Thank you! Feedback received.</p>
+            ) : (
+              <form onSubmit={submit} className="mt-4 space-y-3">
+                <textarea rows={4} className="input" placeholder="Your comments, feature requests or bug reports..." value={message} onChange={e => setMessage(e.target.value)} required />
+                <input type="email" className="input" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button type="button" onClick={() => setOpen(false)} className="btn-outline h-9 text-xs">Cancel</button>
+                  <button type="submit" className="btn-primary h-9 text-xs"><Send className="h-3.5 w-3.5" /> Submit</button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  MessageSquare,
-  Send,
   Sparkles,
   ChevronDown,
   Command,
@@ -19,12 +67,11 @@ import {
   User as UserIcon,
   X,
 } from "lucide-react";
-import { collection, addDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useData } from "@/components/providers/DataProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { uid, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
@@ -34,94 +81,6 @@ const links = [
   { href: "/cheatsheets", label: "Cheatsheets" },
   { href: "/leaderboard", label: "Leaderboard" },
 ];
-
-function FeedbackButton() {
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-    try {
-      await addDoc(collection(db, "feedback"), {
-        id: uid("fb"),
-        message,
-        email,
-        createdAt: new Date().toISOString(),
-        status: "open",
-      });
-      setSent(true);
-      setTimeout(() => {
-        setSent(false);
-        setOpen(false);
-        setMessage("");
-      }, 2500);
-    } catch (err) {
-      console.error(err);
-      alert("Could not send feedback.");
-    }
-  };
-
-  return (
-    <>
-      <button
-        onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-sky-500 dark:text-slate-400"
-      >
-        <MessageSquare className="h-3.5 w-3.5" /> Feedback
-      </button>
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="panel w-full max-w-md p-6">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Send Feedback
-            </h3>
-            <p className="mt-1 text-xs text-slate-500">
-              Help us improve CIPHERAIL. What can we do better?
-            </p>
-            {sent ? (
-              <p className="my-6 text-center text-sm font-semibold text-emerald-500">
-                Thank you! Feedback received.
-              </p>
-            ) : (
-              <form onSubmit={submit} className="mt-4 space-y-3">
-                <textarea
-                  rows={4}
-                  className="input"
-                  placeholder="Your comments, feature requests or bug reports..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  required
-                />
-                <input
-                  type="email"
-                  className="input"
-                  placeholder="Email (optional)"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(false)}
-                    className="btn-outline h-9 text-xs"
-                  >
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn-primary h-9 text-xs">
-                    <Send className="h-3.5 w-3.5" /> Submit
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
 
 function BrandMark() {
   return (
@@ -133,21 +92,9 @@ function BrandMark() {
           strokeWidth="2.4"
           strokeLinecap="square"
         />
-        <path
-          d="M12.5 12h3.2"
-          stroke="#f0c14b"
-          strokeWidth="2.4"
-          strokeLinecap="square"
-        />
+        <path d="M12.5 12h3.2" stroke="#f0c14b" strokeWidth="2.4" strokeLinecap="square" />
         <defs>
-          <linearGradient
-            id="brandGrad"
-            x1="5"
-            y1="5"
-            x2="18"
-            y2="19"
-            gradientUnits="userSpaceOnUse"
-          >
+          <linearGradient id="brandGrad" x1="5" y1="5" x2="18" y2="19" gradientUnits="userSpaceOnUse">
             <stop stopColor="#8fe9ff" />
             <stop offset="1" stopColor="#2ea6d8" />
           </linearGradient>
@@ -161,13 +108,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { theme, toggle } = useTheme();
   const { user, profile, isAdmin, signOut } = useAuth();
-  const {
-    setPaletteOpen,
-    aiPanelOpen,
-    setAiPanelOpen,
-    setAuthModalOpen,
-    requireAuth,
-  } = useData();
+  const { setPaletteOpen, aiPanelOpen, setAiPanelOpen, setAuthModalOpen, requireAuth } = useData();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -184,8 +125,7 @@ export function Navbar() {
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  const firstName =
-    profile?.displayName?.split(" ")[0] ?? user?.email?.split("@")[0] ?? null;
+  const firstName = profile?.displayName?.split(" ")[0] ?? user?.email?.split("@")[0] ?? null;
   const navLinks = links.map((link) =>
     link.href === "/dashboard" && firstName
       ? { ...link, label: `Dashboard · ${firstName}` }
@@ -218,10 +158,7 @@ export function Navbar() {
           {isAdmin && (
             <Link
               href="/admin"
-              className={cn(
-                "tab-pill tab-pill-cyan !px-3 !py-1.5 !text-[12px]",
-                pathname === "/admin" && "tab-pill-cyan"
-              )}
+              className={cn("tab-pill tab-pill-cyan !px-3 !py-1.5 !text-[12px]", pathname === "/admin" && "tab-pill-cyan")}
             >
               Admin
             </Link>
@@ -250,17 +187,12 @@ export function Navbar() {
             aria-label="Toggle AI tutor"
             title="Rail AI"
             onClick={() => {
-              if (
-                !aiPanelOpen &&
-                !requireAuth("Sign in to use the AI tutor.")
-              )
-                return;
+              if (!aiPanelOpen && !requireAuth("Sign in to use the AI tutor.")) return;
               setAiPanelOpen(!aiPanelOpen);
             }}
             className={cn(
               "btn-ghost h-9 w-9 p-0",
-              aiPanelOpen &&
-                "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300"
+              aiPanelOpen && "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300"
             )}
           >
             <Sparkles className="h-[18px] w-[18px]" />
@@ -270,11 +202,7 @@ export function Navbar() {
             onClick={toggle}
             className="btn-ghost h-9 w-9 p-0"
           >
-            {theme === "dark" ? (
-              <Sun className="h-[18px] w-[18px]" />
-            ) : (
-              <Moon className="h-[18px] w-[18px]" />
-            )}
+            {theme === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
 
           {user ? (
@@ -308,30 +236,17 @@ export function Navbar() {
                       </span>
                     </div>
                   </div>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
+                  <Link href="/dashboard" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
                     <UserIcon className="h-4 w-4" /> My Dashboard
                   </Link>
-                  <button
-                    onClick={() => {
-                      setProfileOpen(false);
-                      signOut();
-                    }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
-                  >
+                  <button onClick={() => { setProfileOpen(false); signOut(); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10">
                     <LogOut className="h-4 w-4" /> Sign out
                   </button>
                 </div>
               )}
             </div>
           ) : (
-            <button
-              onClick={() => setAuthModalOpen(true)}
-              className="btn-primary h-9 shrink-0 whitespace-nowrap"
-            >
+            <button onClick={() => setAuthModalOpen(true)} className="btn-primary h-9 shrink-0 whitespace-nowrap">
               Sign in
             </button>
           )}
@@ -352,19 +267,12 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={cn(
-                "tab-pill !py-1.5",
-                pathname === link.href && "tab-pill-active"
-              )}
+              className={cn("tab-pill !py-1.5", pathname === link.href && "tab-pill-active")}
             >
               {link.label}
             </Link>
           ))}
-          {isAdmin && (
-            <Link href="/admin" className="tab-pill tab-pill-cyan !py-1.5">
-              Admin Center
-            </Link>
-          )}
+          {isAdmin && <Link href="/admin" className="tab-pill tab-pill-cyan !py-1.5">Admin Center</Link>}
         </nav>
       )}
     </header>
@@ -375,25 +283,12 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200/70 py-8 dark:border-white/[0.06]">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-6 text-xs text-slate-500 sm:flex-row">
-        <p>
-          <FeedbackButton /> © {new Date().getFullYear()} CIPHERAIL. Built for
-          ethical learning and authorized labs only.
-        </p>
+        <p><FeedbackButton /> © {new Date().getFullYear()} CIPHERAIL. Built for ethical learning and authorized labs only.</p>
         <div className="flex items-center gap-4">
-          <a
-            href="https://owasp.org/"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1 hover:text-slate-800 dark:hover:text-slate-200"
-          >
+          <a href="https://owasp.org/" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-slate-800 dark:hover:text-slate-200">
             <Github className="h-3.5 w-3.5" /> OWASP
           </a>
-          <Link
-            href="/cheatsheets"
-            className="hover:text-slate-800 dark:hover:text-slate-200"
-          >
-            Cheatsheets
-          </Link>
+          <Link href="/cheatsheets" className="hover:text-slate-800 dark:hover:text-slate-200">Cheatsheets</Link>
         </div>
       </div>
     </footer>
