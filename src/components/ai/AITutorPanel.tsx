@@ -53,7 +53,7 @@ export function AITutorPanel() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "model",
-      text: "Hi! I'm your **CIPHERAIL Tutor**. Ask me anything about cybersecurity, ethical hacking, networking, defense, or certifications. I stay strictly within security topics.\n\nTry a suggested prompt below to get started.",
+      text: "Hi! I'm **Rail AI**, your cybersecurity tutor. Ask me anything about cybersecurity, ethical hacking, networking, defense, or certifications. I stay strictly within security topics.\n\nTry a suggested prompt below to get started.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -75,7 +75,7 @@ export function AITutorPanel() {
   const send = useCallback(async (text?: string) => {
     const message = (text ?? input).trim();
     if (!message || busy) return;
-    if (!requireAuth("Sign in to chat with the Rail AI.")) return;
+    if (!requireAuth("Sign in to chat with Rail AI.")) return;
 
     const history = messages.map((m) => ({ role: m.role, text: m.text }));
     setMessages((prev) => [...prev, { role: "user", text: message }]);
@@ -117,7 +117,7 @@ export function AITutorPanel() {
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white">
-            CIPHERAIL Tutor <ShieldCheck className="h-3.5 w-3.5 text-sky-500" />
+            Rail AI <ShieldCheck className="h-3.5 w-3.5 text-sky-500" />
           </h2>
           <p className="truncate text-[11px] text-slate-500">
             {user
@@ -130,7 +130,7 @@ export function AITutorPanel() {
         <button onClick={() => setMessages([messages[0]])} title="Clear chat" className="btn-ghost h-8 w-8 p-0">
           <RotateCcw className="h-4 w-4" />
         </button>
-        <button onClick={() => setAiPanelOpen(false)} aria-label="Close AI tutor" className="btn-ghost h-8 w-8 p-0">
+        <button onClick={() => setAiPanelOpen(false)} aria-label="Close Rail AI" className="btn-ghost h-8 w-8 p-0">
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -170,7 +170,7 @@ export function AITutorPanel() {
         ))}
         {busy && (
           <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Loader2 className="h-4 w-4 animate-spin" /> Tutor is thinking...
+            <Loader2 className="h-4 w-4 animate-spin" /> Rail AI is thinking...
           </div>
         )}
         <div ref={bottomRef} />

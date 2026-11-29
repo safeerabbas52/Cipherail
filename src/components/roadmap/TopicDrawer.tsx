@@ -26,6 +26,7 @@ import { useData } from "@/components/providers/DataProvider";
 import { QuizPanel } from "@/components/ai/QuizPanel";
 import { Modal } from "@/components/ui/Modal";
 import { submitBrokenLinkReport, saveNote, setNodeStatus } from "@/lib/firestore";
+import { effectiveNodeRoles } from "@/lib/roadmap-roles";
 import { ROLE_LABELS, STATUS_LABELS, TIER_LABELS, type NodeStatus, type Resource, type ResourceType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -121,7 +122,7 @@ export function TopicDrawer() {
                 <span className={cn("chip", node.tier === "core" ? "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>
                   {TIER_LABELS[node.tier]}
                 </span>
-                {node.roles.map((r) => (
+                {effectiveNodeRoles(node).map((r) => (
                   <span key={r} className="chip bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">{ROLE_LABELS[r]}</span>
                 ))}
               </div>

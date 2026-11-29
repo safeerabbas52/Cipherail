@@ -33,7 +33,7 @@ function RoadmapNodeCardInner({ data }: NodeProps) {
     return (
       <div
         className={cn(
-          "group relative w-[210px] cursor-pointer rounded-lg border-2 bg-white/70 px-2.5 py-2 shadow-sm backdrop-blur-md transition-all duration-150 hover:shadow-md dark:bg-[#0d1828]/70",
+          "group relative w-[210px] cursor-pointer rounded-lg border-2 bg-white px-2.5 py-2 shadow-sm transition-colors duration-150 hover:shadow-md dark:bg-[#0f172a]",
           node.tier === "core"
             ? "border-amber-400"
             : node.tier === "optional"
@@ -42,13 +42,15 @@ function RoadmapNodeCardInner({ data }: NodeProps) {
           node.tier === "sub" && "bg-[#FEFCF5] dark:bg-[#1E293B]",
           status === "done" && "border-emerald-400 dark:border-emerald-500/60",
           status === "in-progress" && "border-blue-400 dark:border-blue-500/60",
-          highlighted && "ring-2 ring-sky-400/50",
-          dimmed && "opacity-30 grayscale"
+          highlighted && "ring-2 ring-sky-400/60",
+          dimmed && "opacity-25"
         )}
         onClick={() => onOpen(node.id)}
       >
-        <Handle type="target" position={Position.Left} className="!h-1 !w-1 !border-0 !bg-transparent" />
-        <Handle type="source" position={Position.Right} className="!h-1 !w-1 !border-0 !bg-transparent" />
+        <Handle id="left" type="target" position={Position.Left} className="!h-1 !w-1 !border-0 !bg-transparent" />
+        <Handle id="top" type="target" position={Position.Top} className="!h-1 !w-1 !border-0 !bg-transparent" />
+        <Handle id="right" type="source" position={Position.Right} className="!h-1 !w-1 !border-0 !bg-transparent" />
+        <Handle id="bottom" type="source" position={Position.Bottom} className="!h-1 !w-1 !border-0 !bg-transparent" />
         <p
           className={cn(
             "line-clamp-2 pr-5 text-[12px] font-semibold leading-tight text-slate-900 dark:text-white",

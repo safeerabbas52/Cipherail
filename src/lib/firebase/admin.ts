@@ -21,7 +21,8 @@ function toAdminServiceAccount(
 ): AdminServiceAccount | undefined {
   const projectId = account.projectId ?? account.project_id;
   const clientEmail = account.clientEmail ?? account.client_email;
-  const privateKey = account.privateKey ?? account.private_key;
+  const rawPrivateKey = account.privateKey ?? account.private_key;
+  const privateKey = rawPrivateKey?.replace(/\\n/g, "\n");
   if (!projectId || !clientEmail || !privateKey) return undefined;
   return { projectId, clientEmail, privateKey };
 }

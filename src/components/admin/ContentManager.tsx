@@ -1,9 +1,10 @@
 "use client";
 
-import { FileText, Plus, Trash2 } from "lucide-react";
+import { FileText, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useData } from "@/components/providers/DataProvider";
 import { Modal } from "@/components/ui/Modal";
+import { authedPost } from "@/lib/api-client";
 import { removeDoc, upsertDoc } from "@/lib/firestore";
 import type { Briefing, Cheatsheet, CheatCommand } from "@/lib/types";
 import { uid } from "@/lib/utils";
@@ -36,8 +37,21 @@ export function ContentManager() {
   const [sub, setSub] = useState<"cheats" | "briefs">("cheats");
   const [cheatForm, setCheatForm] = useState<Cheatsheet | null>(null);
   const [briefForm, setBriefForm] = useState<Briefing | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const [notice, setNotice] = useState("");
   const flash = (m: string) => { setNotice(m); setTimeout(() => setNotice(""), 3500); };
+
+  const syncLiveBriefings = async () => {
+    setSyncing(true);
+    try {
+      const res = await authedPost<{ synced: number }>("/api/briefings/sync", {});
+      flash(`Synced ${res.synced} live CVEs from CISA KEV.`);
+    } catch (err) {
+      flash((err as Error).message || "Could not sync briefings.");
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const saveCheat = async () => {
     if (!cheatForm?.title.trim()) return;
@@ -64,9 +78,17 @@ export function ContentManager() {
         title="Cheatsheets & Daily Cyber Briefing"
         description="Manage command references and post CVE / security advisories."
         action={
-          <button onClick={() => sub === "cheats" ? setCheatForm(blankCheat()) : setBriefForm(blankBrief())} className="btn-primary">
-            <Plus className="h-4 w-4" /> {sub === "cheats" ? "New cheatsheet" : "New briefing"}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {sub === "briefs" && (
+              <button onClick={syncLiveBriefings} disabled={syncing} className="btn-outline">
+                <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} />
+                {syncing ? "Syncing..." : "Sync live CVEs"}
+              </button>
+            )}
+            <button onClick={() => sub === "cheats" ? setCheatForm(blankCheat()) : setBriefForm(blankBrief())} className="btn-primary">
+              <Plus className="h-4 w-4" /> {sub === "cheats" ? "New cheatsheet" : "New briefing"}
+            </button>
+          </div>
         }
       />
       {notice && <Notice kind="success">{notice}</Notice>}

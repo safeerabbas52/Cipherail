@@ -223,6 +223,11 @@ export function DashboardPage() {
     () => new Set(profile?.badges ?? []),
     [profile?.badges]
   );
+  const displayName =
+    profile?.displayName?.trim() ||
+    user?.displayName?.trim() ||
+    user?.email?.split("@")[0] ||
+    null;
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-8 sm:px-6">
@@ -230,7 +235,7 @@ export function DashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Dashboard
+            {displayName ? `${displayName}'s Dashboard` : "Dashboard"}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Your progress, streaks and achievements at a glance.

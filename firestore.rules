@@ -121,13 +121,22 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    /* -------------------------- user reports ------------------------------ */
+    /* -------------------------- user reports & feedback ------------------- */
     match /reports/{id} {
       allow read: if isAdmin();
       allow create: if signedIn()
                     && isActiveUser()
                     && request.resource.data.status == 'open'
                     && request.resource.data.reporterUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /feedback/{id} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll(['id', 'message', 'createdAt', 'status'])
+                    && request.resource.data.status == 'open'
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() > 0
+                    && request.resource.data.message.size() <= 4000;
       allow update, delete: if isAdmin();
     }
 

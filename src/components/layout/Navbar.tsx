@@ -22,28 +22,57 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useData } from "@/components/providers/DataProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { upsertDoc } from "@/lib/firestore";
-import { cn, uid } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 function FeedbackButton() {
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!message.trim() || busy) return;
+    setBusy(true);
+    setError("");
     try {
-      await upsertDoc("feedback", { id: uid("fb"), message, email, createdAt: new Date().toISOString(), status: "open" });
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: message.trim(),
+          email: email.trim() || user?.email || "",
+          uid: user?.uid ?? null,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "Could not send feedback.");
       setSent(true);
-      setTimeout(() => { setSent(false); setOpen(false); setMessage(""); }, 2500);
-    } catch { alert("Could not send feedback."); }
+      setTimeout(() => {
+        setSent(false);
+        setOpen(false);
+        setMessage("");
+      }, 1800);
+    } catch (err) {
+      setError((err as Error).message || "Could not send feedback.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-sky-500 dark:text-slate-400">
+      <button
+        type="button"
+        onClick={() => {
+          setError("");
+          setOpen(true);
+        }}
+        className="inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-600 transition-colors hover:border-sky-400 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-sky-400/60 dark:hover:text-sky-300"
+      >
         <MessageSquare className="h-3.5 w-3.5" /> Feedback
       </button>
       {open && (
@@ -56,10 +85,11 @@ function FeedbackButton() {
             ) : (
               <form onSubmit={submit} className="mt-4 space-y-3">
                 <textarea rows={4} className="input" placeholder="Your comments, feature requests or bug reports..." value={message} onChange={e => setMessage(e.target.value)} required />
-                <input type="email" className="input" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} />
+                <input type="email" className="input" placeholder={user?.email || "Email (optional)"} value={email} onChange={e => setEmail(e.target.value)} />
+                {error && <p className="text-xs text-red-500">{error}</p>}
                 <div className="flex justify-end gap-2 pt-2">
                   <button type="button" onClick={() => setOpen(false)} className="btn-outline h-9 text-xs">Cancel</button>
-                  <button type="submit" className="btn-primary h-9 text-xs"><Send className="h-3.5 w-3.5" /> Submit</button>
+                  <button type="submit" disabled={busy || !message.trim()} className="btn-primary h-9 text-xs"><Send className="h-3.5 w-3.5" /> {busy ? "Sending..." : "Submit"}</button>
                 </div>
               </form>
             )}
@@ -181,10 +211,10 @@ export function Navbar() {
             <Search className="h-4 w-4" />
           </button>
           <button
-            aria-label="Toggle AI tutor"
+            aria-label="Toggle Rail AI"
             title="Rail AI"
             onClick={() => {
-              if (!aiPanelOpen && !requireAuth("Sign in to use the AI tutor.")) return;
+              if (!aiPanelOpen && !requireAuth("Sign in to use Rail AI.")) return;
               setAiPanelOpen(!aiPanelOpen);
             }}
             className={cn(
@@ -280,7 +310,10 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200/70 py-8 dark:border-white/[0.06]">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-6 text-xs text-slate-500 sm:flex-row">
-        <p><FeedbackButton /> © {new Date().getFullYear()} CIPHERAIL. Built for ethical learning and authorized labs only.</p>
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+          <FeedbackButton />
+          <span>© {new Date().getFullYear()} CIPHERAIL. Built for ethical learning and authorized labs only.</span>
+        </div>
         <div className="flex items-center gap-4">
           <a href="https://owasp.org/" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-slate-800 dark:hover:text-slate-200">
             <Github className="h-3.5 w-3.5" /> OWASP

@@ -24,6 +24,7 @@ const RoadmapCanvas = dynamic(() => import("./RoadmapCanvas").then((m) => m.Road
 });
 import { SeedCurriculumButton } from "./SeedCurriculumButton";
 import { AuthGate } from "@/components/layout/AuthGate";
+import { effectiveNodeRoles } from "@/lib/roadmap-roles";
 import { ROLE_LABELS, type CareerRole, type NodeStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -145,7 +146,11 @@ export function RoadmapPage() {
       {/* Mobile collapsible tree */}
       <div className="space-y-3 md:hidden">
         {phases.map((phase) => {
-          const phaseNodes = nodes.filter((n) => n.phaseId === phase.id);
+          const phaseNodes = nodes
+            .filter((n) => n.phaseId === phase.id)
+            .filter((n) => roleFilter === "all" || effectiveNodeRoles(n).includes(roleFilter))
+            .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+          if (phaseNodes.length === 0) return null;
           const open = mobileOpen[phase.id] ?? false;
           return (
             <div key={phase.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827]">
@@ -156,7 +161,7 @@ export function RoadmapPage() {
                 <span className="h-8 w-1.5 rounded-full" style={{ backgroundColor: phase.color }} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-slate-900 dark:text-white">{phase.title}</span>
-                  <span className="block truncate text-xs text-slate-500">{phase.subtitle}</span>
+                  <span className="block truncate text-xs text-slate-500">{phaseNodes.length} topics · {phase.subtitle}</span>
                 </span>
                 <ChevronDown className={cn("h-4 w-4 text-slate-400 transition-transform", open && "rotate-180")} />
               </button>

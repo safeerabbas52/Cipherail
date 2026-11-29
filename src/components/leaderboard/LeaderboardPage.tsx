@@ -30,7 +30,7 @@ const medalTone = [
 
 export function LeaderboardPage() {
   const { user } = useAuth();
-  const [range, setRange] = useState<Range>("week");
+  const [range, setRange] = useState<Range>("all");
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -108,36 +108,45 @@ export function LeaderboardPage() {
       ) : (
         <>
           <div className="mb-5 grid gap-3 sm:grid-cols-3">
-            {podium.map((row, index) => (
-              <div
-                key={row.uid}
-                className={cn(
-                  "panel relative overflow-hidden p-5 text-center",
-                  index === 0 && "sm:-mt-2"
-                )}
-              >
-                <span
+            {podium.map((row, index) => {
+              const mine = user?.uid === row.uid;
+              return (
+                <div
+                  key={row.uid}
                   className={cn(
-                    "mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br text-base font-extrabold",
-                    medalTone[index]
+                    "panel relative overflow-hidden p-5 text-center",
+                    index === 0 && podium.length > 1 && "sm:-mt-2",
+                    mine && "ring-1 ring-sky-400/50"
                   )}
                 >
-                  {index === 0 ? <Crown className="h-5 w-5" /> : <Medal className="h-5 w-5" />}
-                </span>
-                <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
-                  {row.displayName}
-                </p>
-                <p className="mt-0.5 text-[11px] uppercase tracking-wide text-slate-400">{row.rank}</p>
-                <p className="mt-3 text-2xl font-extrabold tabular-nums text-sky-500 dark:text-sky-300">
-                  {row.points}
-                  <span className="ml-1 text-[11px] font-semibold uppercase text-slate-400">pts</span>
-                </p>
-              </div>
-            ))}
+                  <span
+                    className={cn(
+                      "mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br text-base font-extrabold",
+                      medalTone[index]
+                    )}
+                  >
+                    {index === 0 ? <Crown className="h-5 w-5" /> : <Medal className="h-5 w-5" />}
+                  </span>
+                  <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                    {row.displayName}
+                    {mine && <span className="ml-1.5 text-[10px] font-bold uppercase text-sky-500">you</span>}
+                  </p>
+                  <p className="mt-0.5 text-[11px] uppercase tracking-wide text-slate-400">{row.rank}</p>
+                  <p className="mt-3 text-2xl font-extrabold tabular-nums text-sky-500 dark:text-sky-300">
+                    {row.points}
+                    <span className="ml-1 text-[11px] font-semibold uppercase text-slate-400">pts</span>
+                  </p>
+                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-400">
+                    <Flame className="h-3 w-3 text-amber-500" /> {row.streak}d streak
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
-          <div className="panel overflow-hidden">
-            <table className="w-full text-left text-sm">
+          {rest.length > 0 && (
+            <div className="panel overflow-x-auto">
+              <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200/70 text-[11px] uppercase tracking-wide text-slate-400 dark:border-white/10">
                 <tr>
                   <th className="px-4 py-3 font-semibold">#</th>
@@ -190,6 +199,7 @@ export function LeaderboardPage() {
               </tbody>
             </table>
           </div>
+          )}
         </>
       )}
     </div>
